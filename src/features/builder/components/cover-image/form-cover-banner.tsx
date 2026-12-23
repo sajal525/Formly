@@ -10,6 +10,12 @@ export interface FormCoverBannerProps {
   imageUrl: string;
   className?: string;
   isNothingTheme?: boolean;
+  isCartoonTheme?: boolean;
+  isVintageTheme?: boolean;
+  isTechGreenTheme?: boolean;
+  isCoutureTheme?: boolean;
+  isOrbitalTheme?: boolean;
+  isMissionTheme?: boolean;
   children?: React.ReactNode;
 }
 
@@ -23,6 +29,12 @@ export function FormCoverBanner({
   imageUrl,
   className,
   isNothingTheme = false,
+  isCartoonTheme = false,
+  isVintageTheme = false,
+  isTechGreenTheme = false,
+  isCoutureTheme = false,
+  isOrbitalTheme = false,
+  isMissionTheme = false,
   children,
 }: FormCoverBannerProps) {
   const [hasError, setHasError] = useState(false);
@@ -54,7 +66,19 @@ export function FormCoverBanner({
       : "aspect-[4/1] max-h-[260px]";
 
   // Intentional border boundary separating cover banner from content
-  const borderClass = isNothingTheme
+  const borderClass = isCartoonTheme
+    ? "border-b-2 border-neutral-900"
+    : isVintageTheme
+    ? "border-b border-[#8B857F]"
+    : isTechGreenTheme
+    ? "border-b border-[#2A2A2A]"
+    : isCoutureTheme
+    ? "border-b border-[#3D362C]"
+    : isOrbitalTheme
+    ? "border-b border-slate-400/20"
+    : isMissionTheme
+    ? "border-b border-[#262B33]"
+    : isNothingTheme
     ? "border-b border-neutral-200 dark:border-neutral-800"
     : "border-b border-slate-100 dark:border-white/10";
 

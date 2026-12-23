@@ -271,6 +271,52 @@ export function PreviewSettingsRail({
                 <div className="w-3 h-3 rounded-full bg-red-600" />
                 <div className="w-4 h-4 rounded-tl-full bg-neutral-950 absolute -bottom-1 -right-1" />
               </div>
+            ) : currentTheme.id === "cartoon" ? (
+              <div className="w-9 h-9 rounded-[6px] flex flex-col shrink-0 border-2 border-[#111318] bg-[#101426] relative overflow-hidden shadow-[2px_2px_0px_#111318]">
+                <div className="h-2 w-full [background-image:repeating-linear-gradient(90deg,#00AEEF_0_6px,#FFD400_6px_12px)] border-b border-[#111318]" />
+                <div className="flex-1 flex items-center justify-center">
+                  <div className="w-3.5 h-2.5 bg-[#FFFDF7] border border-[#111318] rounded-[2px]" />
+                </div>
+              </div>
+            ) : currentTheme.id === "vintage" ? (
+              <div className="w-9 h-9 rounded-none flex flex-col shrink-0 border border-[#2A2623] bg-[#DFCCA8] relative overflow-hidden shadow-[2px_2px_0px_#2A2623]">
+                <div className="h-1.5 w-full flex">
+                  <div className="w-1/2 h-full bg-[#C84B50]" />
+                  <div className="w-1/2 h-full bg-[#6F9CD0]" />
+                </div>
+                <div className="flex-1 flex items-center justify-center">
+                  <div className="w-4 h-3 bg-[#FCF6F0] border border-[#2A2623]" />
+                </div>
+              </div>
+            ) : currentTheme.id === "tech-green-dark" ? (
+              <div className="w-9 h-9 rounded-[2px] flex flex-col shrink-0 border border-[#2A2A2A] bg-[#0A0A0A] relative overflow-hidden">
+                <div className="h-1 w-full bg-[#76B900]" />
+                <div className="flex-1 flex items-center justify-center">
+                  <div className="w-4 h-3 bg-[#141414] border border-[#76B900]/70 rounded-[1px]" />
+                </div>
+              </div>
+            ) : currentTheme.id === "atelier-couture-dark" ? (
+              <div className="w-9 h-9 rounded-[2px] flex items-center justify-center shrink-0 border border-[#C8B28A] bg-[#070707] relative overflow-hidden">
+                <div className="w-3 h-3 rotate-45 border border-[#C8B28A] bg-[#111111]" />
+              </div>
+            ) : currentTheme.id === "deep-space-orbital" ? (
+              <div className="w-9 h-9 rounded-[6px] flex flex-col shrink-0 border border-slate-400/25 bg-[#030712] relative overflow-hidden">
+                <div className="h-[3px] w-full bg-gradient-to-r from-[#38BDF8] to-[#A78BFA]" />
+                <div className="flex-1 flex items-center justify-center">
+                  <div className="w-3 h-3 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#A78BFA]" />
+                </div>
+              </div>
+            ) : currentTheme.id === "deep-space-mission" ? (
+              <div className="w-9 h-9 rounded-[4px] flex flex-col shrink-0 border border-[#262B33] bg-[#0B0D10] relative overflow-hidden">
+                <div className="h-[2px] w-full bg-[#C8A96E]" />
+                <div className="flex-1 flex items-center justify-center">
+                  <div className="w-3 h-3 bg-[#E03C31] rounded-[2px]" />
+                </div>
+              </div>
+            ) : currentTheme.id === "gen-z" ? (
+              <div className="w-9 h-9 rounded-[8px] flex items-center justify-center shrink-0 border-2 border-[#111118] bg-[#F4FA00] shadow-[2px_2px_0px_#111118] relative overflow-hidden">
+                <div className="w-3.5 h-3.5 bg-[#A88BFA] border border-[#111118] rounded-full" />
+              </div>
             ) : (
               <div
                 className="w-9 h-9 rounded-md flex items-center justify-center shrink-0 border border-white/20"

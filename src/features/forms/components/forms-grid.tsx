@@ -4,6 +4,7 @@ import React from "react";
 import { MyFormItemDTO } from "../server/get-my-forms-page";
 import { FormStatusBadge } from "./form-status-badge";
 import { FormRowActions } from "./form-row-actions";
+import { ThemedCoverThumbnail } from "./themed-cover-thumbnail";
 import { formatDate, formatRelativeTime } from "../utils/formatters";
 import { Clock, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -139,7 +140,10 @@ export function FormsGrid({
                   className="w-full h-full object-cover select-none pointer-events-none group-hover:scale-[1.02] transition-transform duration-300"
                 />
               ) : (
-                <FormlyNeutralCoverPlaceholder index={index} />
+                <ThemedCoverThumbnail
+                  themeKey={form.themeKey}
+                  className="group-hover:scale-[1.03] transition-transform duration-300"
+                />
               )}
 
               {/* Selection Checkbox (Top-Left) */}

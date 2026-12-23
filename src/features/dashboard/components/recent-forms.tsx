@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DashboardFormItemDTO } from "../server/get-dashboard-data";
 import { formatRelativeTime } from "@/features/forms/utils/formatters";
+import { ThemedCoverThumbnail } from "@/features/forms/components/themed-cover-thumbnail";
 import {
   MoreVertical,
   Copy,
@@ -325,7 +326,10 @@ export function RecentFormsSection({
                       className="w-full h-full object-cover select-none pointer-events-none group-hover:scale-[1.02] transition-transform duration-300"
                     />
                   ) : (
-                    <FormlyNeutralCoverPlaceholder index={index} />
+                    <ThemedCoverThumbnail
+                      themeKey={form.themeKey}
+                      className="group-hover:scale-[1.03] transition-transform duration-300"
+                    />
                   )}
 
                   {/* Top-Right Status Badge */}

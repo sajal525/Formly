@@ -3,6 +3,38 @@
 import React, { useState, useRef } from "react";
 import { BuilderFormDefinition } from "../schemas/builder-definition-schema";
 import { resolveThemeTokens } from "@/features/forms/themes/resolver";
+import { CARTOON_DOT_PATTERN_CLASS, CartoonMascot } from "@/features/forms/themes/components/cartoon-motif";
+import {
+  VintageBannerIllustration,
+  VintageHighlightedTitle,
+  VintageSplitAccentBar,
+} from "@/features/forms/themes/components/vintage-motif";
+import {
+  TechGreenTopBar,
+  TechGreenCircuitAccent,
+  TechGreenPortalLabel,
+  TECH_GREEN_CANVAS_CLASS,
+} from "@/features/forms/themes/components/tech-green-motif";
+import {
+  CouturePortalLabel,
+  CoutureOrnamentDivider,
+  COUTURE_CANVAS_CLASS,
+} from "@/features/forms/themes/components/couture-motif";
+import {
+  OrbitalTopBar,
+  OrbitalRingAccent,
+  OrbitalPortalLabel,
+  ORBITAL_CANVAS_CLASS,
+} from "@/features/forms/themes/components/orbital-motif";
+import {
+  MissionTopRule,
+  MissionPortalLabel,
+  MISSION_CANVAS_CLASS,
+} from "@/features/forms/themes/components/mission-motif";
+import {
+  GenZStickerBadge,
+  GENZ_CANVAS_CLASS,
+} from "@/features/forms/themes/components/genz-motif";
 import { FormCoverBanner } from "./cover-image/form-cover-banner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,10 +95,43 @@ export function RespondentPreview({ definition }: RespondentPreviewProps) {
 
   return (
     <div
+      data-formly-theme={
+        resolved.isVintage
+          ? "retro-90s-vintage"
+          : resolved.isTechGreen
+            ? "tech-green-dark"
+            : resolved.isCouture
+              ? "atelier-couture-dark"
+              : resolved.isOrbital
+                ? "deep-space-orbital"
+                : resolved.isMission
+                  ? "deep-space-mission"
+                  : resolved.isGenZ
+                    ? "genz-streetwear"
+                    : undefined
+      }
       style={resolved.backgroundStyle}
       className={cn(
         "min-h-[calc(100vh-128px)] w-full py-8 px-4 sm:px-6 md:px-8 transition-colors duration-300",
-        resolved.backgroundClass ? `bg-gradient-to-br ${resolved.backgroundClass}` : "",
+        resolved.isCartoon
+          ? resolved.backgroundMode === "solid"
+            ? "bg-[#101426] text-[#111318]"
+            : CARTOON_DOT_PATTERN_CLASS
+          : resolved.isVintage
+            ? "bg-[#DFCCA8] text-[#1A1A1A]"
+            : resolved.isTechGreen
+              ? TECH_GREEN_CANVAS_CLASS
+              : resolved.isCouture
+                ? COUTURE_CANVAS_CLASS
+                : resolved.isOrbital
+                  ? ORBITAL_CANVAS_CLASS
+                  : resolved.isMission
+                    ? MISSION_CANVAS_CLASS
+                    : resolved.isGenZ
+                      ? GENZ_CANVAS_CLASS
+                      : resolved.backgroundClass
+                ? `bg-gradient-to-br ${resolved.backgroundClass}`
+                : "",
         resolved.isDark ? "text-white" : "text-slate-900"
       )}
     >
@@ -110,19 +175,47 @@ export function RespondentPreview({ definition }: RespondentPreviewProps) {
           </div>
         )}
 
+        {/* Vintage Editorial Banner when no custom cover image is set */}
+        {resolved.isVintage && !definition.coverImage && (
+          <VintageBannerIllustration title="RETRO 90s SURVEY" subtitle="VINTAGE WEB SURVEY" />
+        )}
+
         {/* Form Header Card */}
         <div
           className={cn(
-            "rounded-3xl border shadow-sm transition-all duration-200 overflow-hidden",
+            "border transition-all duration-200 overflow-hidden relative",
+            resolved.isVintage
+              ? "rounded-none shadow-[8px_8px_0px_#2A2623]"
+              : "rounded-3xl shadow-sm",
             resolved.cardClass,
             !definition.coverImage && resolved.headerPaddingClass,
             !definition.coverImage && (resolved.headerAlignment === "center" ? "text-center" : "text-left")
           )}
         >
+          {resolved.isVintage && <VintageSplitAccentBar />}
+          {resolved.isTechGreen && (
+            <>
+              <TechGreenTopBar />
+              <TechGreenCircuitAccent className="w-60 h-28 absolute top-0 right-0 opacity-85" />
+            </>
+          )}
+          {resolved.isOrbital && (
+            <>
+              <OrbitalTopBar />
+              <OrbitalRingAccent className="w-56 h-28 absolute top-0 right-0 opacity-90" />
+            </>
+          )}
+          {resolved.isMission && <MissionTopRule />}
           {definition.coverImage && (
             <FormCoverBanner
               coverImage={definition.coverImage}
               imageUrl={`/api/v1/assets/${definition.coverImage.assetId}`}
+              isCartoonTheme={resolved.isCartoon}
+              isVintageTheme={resolved.isVintage}
+              isTechGreenTheme={resolved.isTechGreen}
+              isCoutureTheme={resolved.isCouture}
+              isOrbitalTheme={resolved.isOrbital}
+              isMissionTheme={resolved.isMission}
             />
           )}
 
@@ -130,36 +223,76 @@ export function RespondentPreview({ definition }: RespondentPreviewProps) {
             className={cn(
               "relative z-10",
               definition.coverImage ? resolved.headerPaddingClass : "",
-              resolved.headerAlignment === "center" ? "text-center" : "text-left"
+              resolved.isVintage && !definition.coverImage && "pt-2",
+              resolved.isCouture
+                ? "text-center"
+                : resolved.headerAlignment === "center"
+                  ? "text-center"
+                  : "text-left"
             )}
           >
-            <div
-              className={cn(
-                "w-10 h-10 rounded-2xl flex items-center justify-center mb-4 shadow-xs",
-                resolved.headerAlignment === "center" ? "mx-auto" : ""
-              )}
-              style={{ backgroundColor: `${resolved.accentColor}18`, color: resolved.accentColor }}
-            >
-              <Sparkles className="w-5 h-5" />
-            </div>
+            {resolved.isTechGreen && <TechGreenPortalLabel className="mb-3 pt-1" />}
+            {resolved.isCouture && <CouturePortalLabel className="mb-3 justify-center" />}
+            {resolved.isOrbital && <OrbitalPortalLabel className="mb-3 pt-1" />}
+            {resolved.isMission && <MissionPortalLabel className="mb-3 pt-1" />}
+            {resolved.isGenZ && (
+              <div className="mb-3">
+                <GenZStickerBadge />
+              </div>
+            )}
+            {!resolved.isVintage && !resolved.isTechGreen && !resolved.isCouture && !resolved.isOrbital && !resolved.isMission && !resolved.isGenZ && (
+              <div
+                className={cn(
+                  "w-10 h-10 rounded-2xl flex items-center justify-center mb-4",
+                  resolved.isCartoon
+                    ? "w-11 h-11 border-2 border-neutral-900 bg-[#FFFDF8] shadow-[2px_2px_0px_0px_#171717]"
+                    : "shadow-xs",
+                  resolved.headerAlignment === "center" ? "mx-auto" : ""
+                )}
+                style={
+                  resolved.isCartoon
+                    ? undefined
+                    : { backgroundColor: `${resolved.accentColor}18`, color: resolved.accentColor }
+                }
+              >
+                {resolved.isCartoon ? (
+                  <CartoonMascot className="w-9 h-9" />
+                ) : (
+                  <Sparkles className="w-5 h-5" />
+                )}
+              </div>
+            )}
             <h1
               className={cn(
                 "text-2xl sm:text-3xl font-extrabold tracking-tight mb-2",
                 resolved.headingFontClass
               )}
             >
-              {definition.title || "Untitled form"}
+              {resolved.isVintage ? (
+                <VintageHighlightedTitle title={definition.title || "Untitled form"} />
+              ) : (
+                definition.title || "Untitled form"
+              )}
             </h1>
             {definition.description && (
               <p
                 className={cn(
-                  "text-sm leading-relaxed opacity-80",
+                  "text-sm leading-relaxed",
+                  resolved.isVintage
+                    ? "text-[#3B3734] border-b border-[#8B857F] pb-3 mb-3"
+                    : "opacity-80",
                   resolved.bodyFontClass
                 )}
               >
                 {definition.description}
               </p>
             )}
+            {resolved.isVintage && (
+              <p className="text-xs font-medium text-[#C84B50]">
+                * Indicates required question
+              </p>
+            )}
+            {resolved.isCouture && <CoutureOrnamentDivider className="mt-3" />}
           </div>
         </div>
 
@@ -170,19 +303,28 @@ export function RespondentPreview({ definition }: RespondentPreviewProps) {
               <div
                 key={question.id}
                 className={cn(
-                  "rounded-3xl border shadow-xs space-y-4 transition-all p-6 sm:p-7",
+                  "border space-y-4 transition-all p-6 sm:p-7",
+                  resolved.isVintage
+                    ? "rounded-none shadow-[6px_6px_0px_#2A2623]"
+                    : "rounded-3xl shadow-xs",
                   resolved.cardClass
                 )}
               >
                 {/* Question Header */}
                 <div className="flex items-center gap-2.5">
                   {(definition.settings?.showQuestionNumbers ?? true) && (
-                    <span
-                      className="w-6 h-6 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0"
-                      style={{ backgroundColor: resolved.accentColor }}
-                    >
-                      {index + 1}
-                    </span>
+                    resolved.isVintage ? (
+                      <span className="text-base sm:text-lg font-extrabold text-[#1A1A1A] shrink-0">
+                        {index + 1}.
+                      </span>
+                    ) : (
+                      <span
+                        className="w-6 h-6 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0"
+                        style={{ backgroundColor: resolved.accentColor }}
+                      >
+                        {index + 1}
+                      </span>
+                    )
                   )}
                   <h2
                     className={cn(

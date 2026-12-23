@@ -129,3 +129,904 @@ body {
   }
 }
 
+/* ==========================================================================
+   Formly Theme: Retro 90s Vintage
+   Sharp 0px geometry, flat vintage color blocking, hard charcoal offsets.
+   ========================================================================== */
+
+[data-formly-theme="retro-90s-vintage"] {
+  --formly-bg: #DFCCA8;
+  --formly-surface: #FCF6F0;
+  --formly-card-sand: #E1CEAA;
+  --formly-primary: #6F9CD0;
+  --formly-accent: #C84B50;
+  --formly-border: #8B857F;
+  --formly-ink: #1A1A1A;
+  --formly-ink-muted: #3B3734;
+  --formly-shadow: #2A2623;
+  --formly-radius: 0px;
+
+  background-color: var(--formly-bg);
+  color: var(--formly-ink);
+  font-family: var(--font-dm-sans), "DM Sans", "Inter", sans-serif;
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-shell,
+[data-formly-theme="retro-90s-vintage"] .formly-card {
+  background: var(--formly-surface);
+  border: 1px solid var(--formly-border);
+  border-radius: 0;
+  box-shadow: 6px 6px 0px var(--formly-shadow);
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-header-card {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 8px 8px 0px var(--formly-shadow);
+  border-radius: 0;
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-header-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--formly-accent) 50%,
+    var(--formly-primary) 50%
+  );
+  z-index: 10;
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-title {
+  font-family: var(--font-montserrat), "Montserrat", "Space Grotesk", sans-serif;
+  font-weight: 800;
+  color: var(--formly-ink);
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-title-highlight {
+  display: inline-block;
+  background: var(--formly-primary);
+  color: #FFFFFF;
+  padding: 2px 10px;
+  margin-right: 6px;
+  box-shadow: 4px 4px 0px var(--formly-shadow);
+  border-radius: 0;
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-description {
+  color: var(--formly-ink-muted);
+  border-bottom: 1px solid var(--formly-border);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-required {
+  color: var(--formly-accent);
+  font-weight: 700;
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-input,
+[data-formly-theme="retro-90s-vintage"] .formly-textarea,
+[data-formly-theme="retro-90s-vintage"] .formly-select {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--formly-shadow);
+  border-radius: 0;
+  color: var(--formly-ink);
+  box-shadow: 3px 3px 0px var(--formly-shadow);
+  outline: none;
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-input:focus,
+[data-formly-theme="retro-90s-vintage"] .formly-textarea:focus,
+[data-formly-theme="retro-90s-vintage"] .formly-select:focus {
+  border-color: var(--formly-primary);
+  box-shadow: 4px 4px 0px var(--formly-primary);
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-checkbox,
+[data-formly-theme="retro-90s-vintage"] .formly-radio {
+  accent-color: var(--formly-primary);
+  border-radius: 0;
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-submit {
+  background: var(--formly-accent);
+  color: #FFFFFF;
+  border: 1px solid var(--formly-shadow);
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0px var(--formly-shadow);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-submit:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--formly-shadow);
+}
+
+[data-formly-theme="retro-90s-vintage"] .formly-btn-secondary {
+  background: var(--formly-card-sand);
+  color: var(--formly-ink);
+  border: 1px solid var(--formly-border);
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Formly Theme: Tech Green Dark (NVIDIA-inspired Developer Console)
+   Matte carbon-black surfaces, #76B900 electric green accents, 2px geometry.
+   ========================================================================== */
+
+[data-formly-theme="tech-green-dark"] {
+  --formly-bg: #0A0A0A;
+  --formly-surface: #141414;
+  --formly-surface-elevated: #1E1E1E;
+  --formly-primary: #76B900;
+  --formly-primary-hover: #8AD800;
+  --formly-border: #2A2A2A;
+  --formly-ink: #FFFFFF;
+  --formly-ink-muted: #A0A0A0;
+  --formly-ink-inverse: #000000;
+  --formly-glow: rgba(118, 185, 0, 0.3);
+  --formly-radius: 2px;
+
+  background-color: var(--formly-bg);
+  color: var(--formly-ink);
+  font-family: var(--font-inter), "Inter", "DM Sans", sans-serif;
+}
+
+[data-formly-theme="tech-green-dark"] .formly-shell,
+[data-formly-theme="tech-green-dark"] .formly-card {
+  background: var(--formly-surface);
+  border: 1px solid var(--formly-border);
+  border-radius: var(--formly-radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.15s ease;
+}
+
+[data-formly-theme="tech-green-dark"] .formly-card:focus-within {
+  border-color: var(--formly-primary);
+}
+
+[data-formly-theme="tech-green-dark"] .formly-header-card {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-formly-theme="tech-green-dark"] .formly-header-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--formly-primary);
+}
+
+[data-formly-theme="tech-green-dark"] .formly-title {
+  font-family: var(--font-space-grotesk), "Space Grotesk", "Inter", sans-serif;
+  font-weight: 700;
+  color: var(--formly-ink);
+  letter-spacing: -0.02em;
+}
+
+[data-formly-theme="tech-green-dark"] .formly-description {
+  color: var(--formly-ink-muted);
+  border-bottom: 1px solid var(--formly-border);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+[data-formly-theme="tech-green-dark"] .formly-required {
+  color: var(--formly-primary);
+  font-weight: 700;
+}
+
+[data-formly-theme="tech-green-dark"] .formly-input,
+[data-formly-theme="tech-green-dark"] .formly-textarea,
+[data-formly-theme="tech-green-dark"] .formly-select {
+  width: 100%;
+  background: var(--formly-surface-elevated);
+  border: 1px solid var(--formly-border);
+  border-radius: var(--formly-radius);
+  color: var(--formly-ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-formly-theme="tech-green-dark"] .formly-input:focus,
+[data-formly-theme="tech-green-dark"] .formly-textarea:focus,
+[data-formly-theme="tech-green-dark"] .formly-select:focus {
+  border-color: var(--formly-primary);
+  box-shadow: 0 0 0 2px var(--formly-glow);
+}
+
+[data-formly-theme="tech-green-dark"] .formly-checkbox,
+[data-formly-theme="tech-green-dark"] .formly-radio {
+  accent-color: var(--formly-primary);
+}
+
+[data-formly-theme="tech-green-dark"] .formly-submit {
+  background: var(--formly-primary);
+  color: var(--formly-ink-inverse);
+  border: none;
+  border-radius: var(--formly-radius);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-formly-theme="tech-green-dark"] .formly-submit:hover {
+  background: var(--formly-primary-hover);
+  box-shadow: 0 0 14px var(--formly-glow);
+}
+
+[data-formly-theme="tech-green-dark"] .formly-btn-secondary {
+  background: transparent;
+  color: var(--formly-ink-muted);
+  border: 1px solid var(--formly-border);
+  border-radius: var(--formly-radius);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+[data-formly-theme="tech-green-dark"] .formly-btn-secondary:hover {
+  border-color: var(--formly-ink);
+  color: var(--formly-ink);
+}
+
+/* ==========================================================================
+   Formly Theme: Atelier Couture Dark (Dior-inspired Editorial)
+   Obsidian black surfaces, blush-ivory typography, champagne-gold hairlines.
+   ========================================================================== */
+
+[data-formly-theme="atelier-couture-dark"] {
+  --formly-bg: #070707;
+  --formly-surface: #111111;
+  --formly-surface-elevated: #191817;
+  --formly-primary: #F7F0EA;
+  --formly-primary-hover: #FFFFFF;
+  --formly-accent: #C8B28A;
+  --formly-border: #3D362C;
+  --formly-ink: #F7F0EA;
+  --formly-ink-muted: #B8ACA0;
+  --formly-ink-inverse: #0D0D0D;
+  --formly-glow: rgba(200, 178, 138, 0.25);
+  --formly-radius: 2px;
+
+  background-color: var(--formly-bg);
+  color: var(--formly-ink);
+  font-family: var(--font-dm-sans), "DM Sans", "Inter", sans-serif;
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-shell {
+  background: var(--formly-surface);
+  border: 1px solid var(--formly-accent);
+  border-radius: var(--formly-radius);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.8);
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-card {
+  background: rgba(25, 24, 23, 0.55);
+  border: 1px solid var(--formly-border);
+  border-radius: var(--formly-radius);
+  transition: border-color 0.2s ease;
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-card:focus-within {
+  border-color: var(--formly-accent);
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-title {
+  font-family: var(--font-playfair), "Playfair Display", "Cormorant Garamond", serif;
+  font-weight: 500;
+  color: var(--formly-ink);
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-description {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+  font-style: italic;
+  color: var(--formly-ink-muted);
+  border-bottom: 1px solid var(--formly-border);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-required {
+  color: var(--formly-accent);
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-input,
+[data-formly-theme="atelier-couture-dark"] .formly-textarea,
+[data-formly-theme="atelier-couture-dark"] .formly-select {
+  width: 100%;
+  background: var(--formly-surface-elevated);
+  border: 1px solid var(--formly-border);
+  border-radius: var(--formly-radius);
+  color: var(--formly-ink);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-input:focus,
+[data-formly-theme="atelier-couture-dark"] .formly-textarea:focus,
+[data-formly-theme="atelier-couture-dark"] .formly-select:focus {
+  border-color: var(--formly-accent);
+  box-shadow: 0 0 0 2px var(--formly-glow);
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-submit {
+  background: var(--formly-primary);
+  color: var(--formly-ink-inverse);
+  border: 1px solid var(--formly-primary);
+  border-radius: var(--formly-radius);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-submit:hover {
+  background: var(--formly-primary-hover);
+  border-color: var(--formly-accent);
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-btn-secondary {
+  background: transparent;
+  color: var(--formly-ink-muted);
+  border: 1px solid transparent;
+  border-radius: var(--formly-radius);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+[data-formly-theme="atelier-couture-dark"] .formly-btn-secondary:hover {
+  color: var(--formly-ink);
+  border-color: var(--formly-border);
+}
+
+/* ==========================================================================
+   Formly Theme: Deep Space Orbital
+   Cosmic obsidian-indigo, cyan (#38BDF8) & nebula violet (#A78BFA), 6px.
+   ========================================================================== */
+
+[data-formly-theme="deep-space-orbital"] {
+  --formly-bg: #030712;
+  --formly-surface: rgba(15, 23, 42, 0.72);
+  --formly-surface-elevated: rgba(30, 41, 59, 0.80);
+  --formly-primary: #38BDF8;
+  --formly-primary-hover: #7DD3FC;
+  --formly-accent: #A78BFA;
+  --formly-border: rgba(148, 163, 184, 0.18);
+  --formly-ink: #F8FAFC;
+  --formly-ink-muted: #94A3B8;
+  --formly-ink-inverse: #030712;
+  --formly-glow: rgba(56, 189, 248, 0.25);
+  --formly-radius: 6px;
+
+  background-color: var(--formly-bg);
+  background-image:
+    radial-gradient(circle at 18% 10%, rgba(56, 189, 248, 0.14), transparent 40%),
+    radial-gradient(circle at 82% 85%, rgba(167, 139, 250, 0.12), transparent 45%);
+  color: var(--formly-ink);
+  font-family: var(--font-inter), "Inter", "DM Sans", sans-serif;
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-shell,
+[data-formly-theme="deep-space-orbital"] .formly-card {
+  background: var(--formly-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--formly-border);
+  border-radius: var(--formly-radius);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-card:focus-within {
+  border-color: var(--formly-primary);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.12), 0 12px 40px rgba(0, 0, 0, 0.65);
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-header-card {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-header-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--formly-primary), var(--formly-accent));
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-title {
+  font-family: var(--font-space-grotesk), "Space Grotesk", "Inter", sans-serif;
+  font-weight: 700;
+  color: var(--formly-ink);
+  letter-spacing: -0.02em;
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-description {
+  color: var(--formly-ink-muted);
+  border-bottom: 1px solid var(--formly-border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-required {
+  color: var(--formly-primary);
+  font-weight: 700;
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-input,
+[data-formly-theme="deep-space-orbital"] .formly-textarea,
+[data-formly-theme="deep-space-orbital"] .formly-select {
+  width: 100%;
+  background: var(--formly-surface-elevated);
+  border: 1px solid var(--formly-border);
+  border-radius: var(--formly-radius);
+  color: var(--formly-ink);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-input:focus,
+[data-formly-theme="deep-space-orbital"] .formly-textarea:focus,
+[data-formly-theme="deep-space-orbital"] .formly-select:focus {
+  border-color: var(--formly-primary);
+  box-shadow: 0 0 0 2px var(--formly-glow);
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-submit {
+  background: var(--formly-primary);
+  color: var(--formly-ink-inverse);
+  border: none;
+  border-radius: var(--formly-radius);
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-submit:hover {
+  background: var(--formly-primary-hover);
+  box-shadow: 0 0 18px var(--formly-glow);
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-btn-secondary {
+  background: transparent;
+  color: var(--formly-ink-muted);
+  border: 1px solid var(--formly-border);
+  border-radius: var(--formly-radius);
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+[data-formly-theme="deep-space-orbital"] .formly-btn-secondary:hover {
+  border-color: var(--formly-accent);
+  color: var(--formly-ink);
+}
+
+/* ==========================================================================
+   Formly Theme: Deep Space Mission
+   Obsidian-slate, signal mission-red (#E03C31), orbital gold (#C8A96E), 4px.
+   ========================================================================== */
+
+[data-formly-theme="deep-space-mission"] {
+  --formly-bg: #0B0D10;
+  --formly-surface: #12161C;
+  --formly-surface-elevated: #191F27;
+  --formly-primary: #E03C31;
+  --formly-primary-hover: #F04A3F;
+  --formly-accent: #C8A96E;
+  --formly-border: #262B33;
+  --formly-ink: #F8FAFC;
+  --formly-ink-muted: #9AA4B2;
+  --formly-ink-inverse: #FFFFFF;
+  --formly-glow: rgba(200, 169, 110, 0.28);
+  --formly-radius: 4px;
+
+  background-color: var(--formly-bg);
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(200, 169, 110, 0.10), transparent 42%),
+    radial-gradient(circle at 15% 85%, rgba(224, 60, 49, 0.08), transparent 45%);
+  color: var(--formly-ink);
+  font-family: var(--font-inter), "Inter", "DM Sans", sans-serif;
+}
+
+[data-formly-theme="deep-space-mission"] .formly-shell,
+[data-formly-theme="deep-space-mission"] .formly-card {
+  background: var(--formly-surface);
+  border: 1px solid var(--formly-border);
+  border-radius: var(--formly-radius);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-formly-theme="deep-space-mission"] .formly-card:focus-within {
+  border-color: var(--formly-accent);
+}
+
+[data-formly-theme="deep-space-mission"] .formly-header-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid var(--formly-accent);
+}
+
+[data-formly-theme="deep-space-mission"] .formly-title {
+  font-family: var(--font-space-grotesk), "Space Grotesk", "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--formly-ink);
+}
+
+[data-formly-theme="deep-space-mission"] .formly-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--formly-primary);
+  color: var(--formly-ink-inverse);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+[data-formly-theme="deep-space-mission"] .formly-description {
+  color: var(--formly-ink-muted);
+  border-bottom: 1px solid var(--formly-border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+[data-formly-theme="deep-space-mission"] .formly-required {
+  color: var(--formly-accent);
+  font-weight: 700;
+}
+
+[data-formly-theme="deep-space-mission"] .formly-input,
+[data-formly-theme="deep-space-mission"] .formly-textarea,
+[data-formly-theme="deep-space-mission"] .formly-select {
+  width: 100%;
+  background: var(--formly-surface-elevated);
+  border: 1px solid var(--formly-border);
+  border-radius: var(--formly-radius);
+  color: var(--formly-ink);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-formly-theme="deep-space-mission"] .formly-input:focus,
+[data-formly-theme="deep-space-mission"] .formly-textarea:focus,
+[data-formly-theme="deep-space-mission"] .formly-select:focus {
+  border-color: var(--formly-accent);
+  box-shadow: 0 0 0 2px var(--formly-glow);
+}
+
+[data-formly-theme="deep-space-mission"] .formly-submit {
+  background: var(--formly-primary);
+  color: var(--formly-ink-inverse);
+  border: none;
+  border-radius: var(--formly-radius);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-formly-theme="deep-space-mission"] .formly-submit:hover {
+  background: var(--formly-primary-hover);
+  box-shadow: 0 0 18px rgba(224, 60, 49, 0.35);
+}
+
+[data-formly-theme="deep-space-mission"] .formly-btn-secondary {
+  background: transparent;
+  color: var(--formly-ink-muted);
+  border: 1px solid var(--formly-border);
+  border-radius: var(--formly-radius);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+[data-formly-theme="deep-space-mission"] .formly-btn-secondary:hover {
+  border-color: var(--formly-accent);
+  color: var(--formly-ink);
+}
+
+/* ==========================================================================
+   Formly Theme: Cartoon Broadcast
+   Comic ink borders (#111318), broadcast cyan/yellow/magenta accents.
+   ========================================================================== */
+
+[data-formly-theme="cartoon-broadcast"] {
+  --formly-bg: #101426;
+  --formly-surface: #FFFDF7;
+  --formly-tint: #FFF2B2;
+  --formly-primary: #00AEEF;
+  --formly-secondary: #FFD400;
+  --formly-accent: #FF3B7F;
+  --formly-ink: #111318;
+  --formly-ink-muted: #4A5065;
+  --formly-radius: 10px;
+
+  background-color: var(--formly-bg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+  color: var(--formly-ink);
+  font-family: var(--font-nunito), "Nunito", "DM Sans", sans-serif;
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-shell,
+[data-formly-theme="cartoon-broadcast"] .formly-card {
+  background: var(--formly-surface);
+  border: 2.5px solid var(--formly-ink);
+  border-radius: var(--formly-radius);
+  box-shadow: 5px 5px 0px var(--formly-ink);
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-header-card {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 7px 7px 0px var(--formly-ink);
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-header-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--formly-primary) 0 24px,
+    var(--formly-secondary) 24px 48px
+  );
+  border-bottom: 2px solid var(--formly-ink);
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-title {
+  font-family: var(--font-fredoka), "Fredoka", "Nunito", sans-serif;
+  font-weight: 700;
+  color: var(--formly-ink);
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-badge {
+  display: inline-block;
+  background: var(--formly-secondary);
+  color: var(--formly-ink);
+  border: 2px solid var(--formly-ink);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0px var(--formly-ink);
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-required {
+  color: var(--formly-accent);
+  font-weight: 800;
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-input,
+[data-formly-theme="cartoon-broadcast"] .formly-textarea,
+[data-formly-theme="cartoon-broadcast"] .formly-select {
+  width: 100%;
+  background: #FFFFFF;
+  border: 2px solid var(--formly-ink);
+  border-radius: 8px;
+  color: var(--formly-ink);
+  box-shadow: 3px 3px 0px var(--formly-ink);
+  outline: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-input:focus,
+[data-formly-theme="cartoon-broadcast"] .formly-textarea:focus,
+[data-formly-theme="cartoon-broadcast"] .formly-select:focus {
+  background: var(--formly-tint);
+  box-shadow: 4px 4px 0px var(--formly-primary);
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-submit {
+  background: var(--formly-primary);
+  color: #FFFFFF;
+  border: 2px solid var(--formly-ink);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0px var(--formly-ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-submit:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px var(--formly-ink);
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-submit:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--formly-ink);
+}
+
+[data-formly-theme="cartoon-broadcast"] .formly-btn-secondary {
+  background: var(--formly-tint);
+  color: var(--formly-ink);
+  border: 2px solid var(--formly-ink);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0px var(--formly-ink);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Formly Theme: Gen Z Streetwear
+   Acid-yellow (#F4FA00) canvas, chunky ink borders, sticker pill accents.
+   ========================================================================== */
+
+[data-formly-theme="genz-streetwear"] {
+  --formly-bg: #F4FA00;
+  --formly-surface: #FFFFFF;
+  --formly-tint: #C4C8FF;
+  --formly-ink: #111118;
+  --formly-ink-muted: #3C3C4A;
+  --formly-lavender: #A88BFA;
+  --formly-mint: #2D9A5D;
+  --formly-coral: #FF7A6B;
+  --formly-pink: #FF85C0;
+  --formly-radius: 16px;
+
+  background-color: var(--formly-bg);
+  color: var(--formly-ink);
+  font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", "DM Sans", sans-serif;
+}
+
+[data-formly-theme="genz-streetwear"] .formly-shell,
+[data-formly-theme="genz-streetwear"] .formly-card {
+  background: var(--formly-surface);
+  border: 2.5px solid var(--formly-ink);
+  border-radius: var(--formly-radius);
+  box-shadow: 5px 5px 0px var(--formly-ink);
+}
+
+[data-formly-theme="genz-streetwear"] .formly-header-card {
+  position: relative;
+  background: var(--formly-tint);
+  box-shadow: 7px 7px 0px var(--formly-ink);
+}
+
+[data-formly-theme="genz-streetwear"] .formly-title {
+  font-family: var(--font-space-grotesk), "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--formly-ink);
+}
+
+[data-formly-theme="genz-streetwear"] .formly-badge {
+  display: inline-block;
+  background: var(--formly-mint);
+  color: #FFFFFF;
+  border: 2px solid var(--formly-ink);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  box-shadow: 2px 2px 0px var(--formly-ink);
+}
+
+[data-formly-theme="genz-streetwear"] .formly-required {
+  color: var(--formly-coral);
+  font-weight: 800;
+}
+
+[data-formly-theme="genz-streetwear"] .formly-input,
+[data-formly-theme="genz-streetwear"] .formly-textarea,
+[data-formly-theme="genz-streetwear"] .formly-select {
+  width: 100%;
+  background: #FFFFFF;
+  border: 2px solid var(--formly-ink);
+  border-radius: 12px;
+  color: var(--formly-ink);
+  box-shadow: 3px 3px 0px var(--formly-ink);
+  outline: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+[data-formly-theme="genz-streetwear"] .formly-input:focus,
+[data-formly-theme="genz-streetwear"] .formly-textarea:focus,
+[data-formly-theme="genz-streetwear"] .formly-select:focus {
+  background: #FFFDF2;
+  box-shadow: 4px 4px 0px var(--formly-lavender);
+}
+
+[data-formly-theme="genz-streetwear"] .formly-submit {
+  background: var(--formly-ink);
+  color: #FFFFFF;
+  border: 2px solid var(--formly-ink);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0px var(--formly-lavender);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+[data-formly-theme="genz-streetwear"] .formly-submit:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px var(--formly-pink);
+}
+
+[data-formly-theme="genz-streetwear"] .formly-submit:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--formly-ink);
+}
+
+[data-formly-theme="genz-streetwear"] .formly-btn-secondary {
+  background: #FFFFFF;
+  color: var(--formly-ink);
+  border: 2px solid var(--formly-ink);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0px var(--formly-ink);
+  cursor: pointer;
+}
+

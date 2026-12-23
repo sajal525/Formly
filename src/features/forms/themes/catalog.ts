@@ -21,17 +21,14 @@ export interface FormlyThemePreset {
   badgeClass: string;
   previewColors: string[];
   isDark?: boolean;
-  decorativeStyle?: "dots" | "floral" | "tech" | "playful" | "vintage" | "space" | "nature" | "royal" | "academic" | "festive" | "nothing";
+  decorativeStyle?: "dots" | "floral" | "tech" | "tech-green" | "couture" | "orbital" | "mission" | "playful" | "vintage" | "space" | "nature" | "royal" | "academic" | "festive" | "nothing" | "cartoon";
 }
 
 export const THEME_CATEGORIES: ThemeCategory[] = [
   "All",
   "Minimal",
-  "Education",
   "Professional",
   "Fun",
-  "Nature",
-  "Event",
   "Dark",
 ];
 
@@ -64,19 +61,6 @@ export const FORMLY_THEME_CATALOG: FormlyThemePreset[] = [
     decorativeStyle: "royal",
   },
   {
-    id: "floral",
-    name: "Floral",
-    description: "Soft and beautiful",
-    category: "Event",
-    accentColor: "#EC4899",
-    gradientClass: "from-pink-50/80 via-rose-50/50 to-red-50/40 dark:from-slate-950 dark:via-pink-950/30 dark:to-rose-950/40",
-    solidBgColor: "#FDF2F8",
-    cardClass: "bg-white/95 dark:bg-slate-900/95 border-pink-200/70 dark:border-pink-900/40",
-    badgeClass: "bg-pink-100 text-pink-700 dark:bg-pink-950/80 dark:text-pink-300",
-    previewColors: ["#EC4899", "#F472B6", "#FDF2F8"],
-    decorativeStyle: "floral",
-  },
-  {
     id: "tech",
     name: "Tech",
     description: "Modern and futuristic",
@@ -93,94 +77,92 @@ export const FORMLY_THEME_CATALOG: FormlyThemePreset[] = [
   {
     id: "gen-z",
     name: "Gen-Z",
-    description: "Trendy and playful",
+    description: "Acid yellow & sticker drop pop",
     category: "Fun",
-    accentColor: "#8B5CF6",
-    gradientClass: "from-yellow-50/80 via-pink-50/60 to-purple-50/80 dark:from-slate-950 dark:via-purple-950/40 dark:to-pink-950/40",
-    solidBgColor: "#FAF5FF",
-    cardClass: "bg-white/95 dark:bg-slate-900/95 border-purple-200/80 dark:border-purple-800/40 shadow-md",
-    badgeClass: "bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300",
-    previewColors: ["#8B5CF6", "#F43F5E", "#FDE047"],
+    badgeLabel: "Drop",
+    accentColor: "#111118",
+    gradientClass: "from-[#F4FA00] via-[#F4FA00] to-[#F4FA00] text-[#111118]",
+    solidBgColor: "#F4FA00",
+    cardClass: "bg-white text-[#111118] border-[2.5px] border-[#111118] rounded-[16px] shadow-[5px_5px_0px_#111118]",
+    badgeClass: "bg-[#2D9A5D] text-white border-2 border-[#111118] rounded-full shadow-[2px_2px_0px_#111118]",
+    previewColors: ["#F4FA00", "#111118", "#A88BFA", "#FF7A6B"],
+    isDark: false,
     decorativeStyle: "playful",
   },
   {
     id: "vintage",
     name: "Vintage",
-    description: "Classic and aesthetic",
+    description: "Retro 90s editorial print",
     category: "Minimal",
-    accentColor: "#B45309",
-    gradientClass: "from-amber-50/90 via-stone-50/70 to-orange-50/50 dark:from-stone-950 dark:via-amber-950/30 dark:to-stone-900/60",
-    solidBgColor: "#FEF3C7",
-    cardClass: "bg-white/95 dark:bg-stone-900/95 border-amber-300/60 dark:border-amber-900/40",
-    badgeClass: "bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300",
-    previewColors: ["#B45309", "#D97706", "#FFFBEB"],
+    badgeLabel: "Retro",
+    accentColor: "#C84B50",
+    gradientClass: "from-[#DFCCA8] via-[#E1CEAA] to-[#DFCCA8] text-[#1A1A1A]",
+    solidBgColor: "#DFCCA8",
+    cardClass: "bg-[#FCF6F0] text-[#1A1A1A] border border-[#8B857F] rounded-none shadow-[6px_6px_0px_#2A2623]",
+    badgeClass: "bg-[#E1CEAA] text-[#1A1A1A] border border-[#8B857F] rounded-none",
+    previewColors: ["#DFCCA8", "#FCF6F0", "#6F9CD0", "#C84B50"],
+    isDark: false,
     decorativeStyle: "vintage",
   },
   {
     id: "cartoon",
-    name: "Cartoon",
-    description: "Fun and creative",
+    name: "Cartoon Broadcast",
+    description: "Comic ink & broadcast pop",
     category: "Fun",
-    accentColor: "#0284C7",
-    gradientClass: "from-sky-100/70 via-blue-50/50 to-indigo-50/60 dark:from-slate-950 dark:via-sky-950/40 dark:to-blue-950/40",
-    solidBgColor: "#F0F9FF",
-    cardClass: "bg-white/95 dark:bg-slate-900/95 border-sky-300/80 dark:border-sky-800/40 rounded-3xl",
-    badgeClass: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300",
-    previewColors: ["#0284C7", "#38BDF8", "#E0F2FE"],
-    decorativeStyle: "playful",
+    badgeLabel: "Toon",
+    accentColor: "#00AEEF",
+    gradientClass: "from-[#101426] via-[#151C36] to-[#101426] text-[#111318]",
+    solidBgColor: "#101426",
+    cardClass: "bg-[#FFFDF7] text-[#111318] border-[2.5px] border-[#111318] rounded-[10px] shadow-[5px_5px_0px_#111318]",
+    badgeClass: "bg-[#FFD400] text-[#111318] border-2 border-[#111318] rounded-[6px] shadow-[2px_2px_0px_#111318]",
+    previewColors: ["#101426", "#00AEEF", "#FFD400", "#FF3B7F"],
+    isDark: false,
+    decorativeStyle: "cartoon",
   },
   {
-    id: "space",
-    name: "Space",
-    description: "Bold and immersive",
+    id: "tech-green-dark",
+    name: "NVIDIA",
+    description: "Matte black & electric green",
     category: "Dark",
-    accentColor: "#6366F1",
-    gradientClass: "from-slate-950 via-indigo-950 to-purple-950 text-white",
-    solidBgColor: "#020617",
-    cardClass: "bg-slate-900/90 text-white border-indigo-500/40 shadow-2xl",
-    badgeClass: "bg-indigo-950 text-indigo-300 border border-indigo-600/40",
-    previewColors: ["#6366F1", "#A5B4FC", "#0F172A"],
+    badgeLabel: "Dev",
+    accentColor: "#76B900",
+    gradientClass: "from-[#0A0A0A] via-[#0F120C] to-[#0A0A0A] text-white",
+    solidBgColor: "#0A0A0A",
+    cardClass: "bg-[#141414] text-white border border-[#2A2A2A] rounded-[2px] shadow-[0_4px_20px_rgba(0,0,0,0.6)]",
+    badgeClass: "bg-[#1E1E1E] text-[#76B900] border border-[#76B900]/40 rounded-[2px]",
+    previewColors: ["#0A0A0A", "#141414", "#2A2A2A", "#76B900"],
     isDark: true,
-    decorativeStyle: "space",
+    decorativeStyle: "tech-green",
   },
   {
-    id: "nature",
-    name: "Nature",
-    description: "Fresh and calm",
-    category: "Nature",
-    accentColor: "#059669",
-    gradientClass: "from-emerald-50/80 via-teal-50/50 to-green-50/60 dark:from-slate-950 dark:via-emerald-950/30 dark:to-teal-950/40",
-    solidBgColor: "#ECFDF5",
-    cardClass: "bg-white/95 dark:bg-slate-900/95 border-emerald-200/80 dark:border-emerald-900/30",
-    badgeClass: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300",
-    previewColors: ["#059669", "#34D399", "#D1FAE5"],
-    decorativeStyle: "nature",
+    id: "atelier-couture-dark",
+    name: "Dior",
+    description: "Obsidian black & champagne gold",
+    category: "Dark",
+    badgeLabel: "Luxury",
+    accentColor: "#C8B28A",
+    gradientClass: "from-[#070707] via-[#111111] to-[#070707] text-[#F7F0EA]",
+    solidBgColor: "#070707",
+    cardClass: "bg-[#111111] text-[#F7F0EA] border border-[#C8B28A]/80 rounded-[2px] shadow-[0_12px_48px_rgba(0,0,0,0.85)]",
+    badgeClass: "bg-[#191817] text-[#C8B28A] border border-[#C8B28A]/45 rounded-[2px]",
+    previewColors: ["#070707", "#111111", "#C8B28A", "#F7F0EA"],
+    isDark: true,
+    decorativeStyle: "couture",
   },
   {
-    id: "professional",
-    name: "Professional",
-    description: "Ideal for workplaces",
-    category: "Professional",
-    accentColor: "#2563EB",
-    gradientClass: "from-blue-50/70 via-slate-50/60 to-indigo-50/50 dark:from-slate-950 dark:via-slate-900/50 dark:to-blue-950/40",
-    solidBgColor: "#F8FAFC",
-    cardClass: "bg-white/95 dark:bg-slate-900/95 border-slate-200 dark:border-slate-800 shadow-sm",
-    badgeClass: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300",
-    previewColors: ["#2563EB", "#60A5FA", "#EFF6FF"],
-    decorativeStyle: "dots",
-  },
-  {
-    id: "education",
-    name: "Education",
-    description: "Perfect for student forms",
-    category: "Education",
-    accentColor: "#3B82F6",
-    gradientClass: "from-amber-50/60 via-blue-50/40 to-sky-50/60 dark:from-slate-950 dark:via-blue-950/30 dark:to-amber-950/20",
-    solidBgColor: "#EFF6FF",
-    cardClass: "bg-white/95 dark:bg-slate-900/95 border-blue-200/80 dark:border-blue-900/40",
-    badgeClass: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300",
-    previewColors: ["#3B82F6", "#F59E0B", "#DBEAFE"],
-    decorativeStyle: "academic",
+    id: "deep-space-mission",
+    name: "Space",
+    description: "Obsidian slate, gold & mission red",
+    category: "Dark",
+    badgeLabel: "Mission",
+    accentColor: "#E03C31",
+    gradientClass: "from-[#0B0D10] via-[#12161C] to-[#0B0D10] text-[#F8FAFC]",
+    solidBgColor: "#0B0D10",
+    cardClass: "bg-[#12161C] text-[#F8FAFC] border border-[#262B33] rounded-[4px] shadow-[0_12px_36px_rgba(0,0,0,0.65)]",
+    badgeClass: "bg-[#E03C31] text-white rounded-[2px]",
+    previewColors: ["#0B0D10", "#12161C", "#C8A96E", "#E03C31"],
+    isDark: true,
+    decorativeStyle: "mission",
   },
   {
     id: "nothing",
@@ -228,11 +210,37 @@ export function findThemePreset(themeKey?: string | null): FormlyThemePreset {
   }
 
   // Aliases for backward compatibility
+  if (clean === "retro-90s-vintage" || clean === "retro-90s") {
+    return FORMLY_THEME_CATALOG.find((t) => t.id === "vintage") || FORMLY_THEME_CATALOG[0];
+  }
+  if (clean === "nvidia" || clean === "tech-green" || clean === "tech-green-dark") {
+    return FORMLY_THEME_CATALOG.find((t) => t.id === "tech-green-dark") || FORMLY_THEME_CATALOG[0];
+  }
+  if (clean === "dior" || clean === "atelier-couture" || clean === "couture" || clean === "atelier-couture-dark") {
+    return FORMLY_THEME_CATALOG.find((t) => t.id === "atelier-couture-dark") || FORMLY_THEME_CATALOG[0];
+  }
+  if (
+    clean === "space" ||
+    clean === "orbital" ||
+    clean === "deep-space" ||
+    clean === "deep-space-orbital" ||
+    clean === "mission" ||
+    clean === "great-mission" ||
+    clean === "deep-space-mission"
+  ) {
+    return FORMLY_THEME_CATALOG.find((t) => t.id === "deep-space-mission") || FORMLY_THEME_CATALOG[0];
+  }
+  if (clean === "cartoon-broadcast" || clean === "toon" || clean === "cartoon") {
+    return FORMLY_THEME_CATALOG.find((t) => t.id === "cartoon") || FORMLY_THEME_CATALOG[0];
+  }
+  if (clean === "genz-streetwear" || clean === "streetwear" || clean === "gen-z" || clean === "genz") {
+    return FORMLY_THEME_CATALOG.find((t) => t.id === "gen-z") || FORMLY_THEME_CATALOG[0];
+  }
   if (clean === "minimal") return FORMLY_THEME_CATALOG[0];
   if (clean === "survey-purple") return FORMLY_THEME_CATALOG.find((t) => t.id === "gen-z") || FORMLY_THEME_CATALOG[0];
-  if (clean === "education-soft") return FORMLY_THEME_CATALOG.find((t) => t.id === "education") || FORMLY_THEME_CATALOG[0];
+  if (clean === "education-soft") return FORMLY_THEME_CATALOG[0];
   if (clean === "business-amber") return FORMLY_THEME_CATALOG.find((t) => t.id === "classic-royal") || FORMLY_THEME_CATALOG[0];
-  if (clean === "feedback-mint" || clean === "business-emerald") return FORMLY_THEME_CATALOG.find((t) => t.id === "nature") || FORMLY_THEME_CATALOG[0];
+  if (clean === "feedback-mint" || clean === "business-emerald") return FORMLY_THEME_CATALOG[0];
 
   return FORMLY_THEME_CATALOG[0];
 }
