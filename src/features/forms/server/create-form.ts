@@ -1,4 +1,5 @@
 import "server-only";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { CreateFormInput } from "../schemas/create-form-schema";
 
@@ -9,24 +10,54 @@ export interface CreatedFormDTO {
   createdAt: Date;
 }
 
+export interface CreateBlankFormResult {
+  form: CreatedFormDTO;
+  deduplicated: boolean;
+}
+
 import {
   BuilderFormDefinition,
   BuilderQuestion,
   BuilderQuestionType,
   formSettingsSchema,
 } from "@/features/builder/schemas/builder-definition-schema";
+import { findThemePreset } from "@/features/forms/themes/catalog";
 
 export async function createBlankForm(
   userId: string,
   input?: CreateFormInput
-): Promise<CreatedFormDTO> {
+): Promise<CreateBlankFormResult> {
+  const clientRequestId = input?.clientRequestId || undefined;
+
+  // Idempotency fast path: return the existing form for this user + clientRequestId
+  if (clientRequestId) {
+    const existing = await prisma.form.findFirst({
+      where: {
+        ownerId: userId,
+        clientRequestId,
+      },
+      select: {
+        id: true,
+        title: true,
+        status: true,
+        createdAt: true,
+      },
+    });
+    if (existing) {
+      return { form: existing, deduplicated: true };
+    }
+  }
+
   // Read creator's default preferences with minimal projection
   const userSettings = await prisma.userSettings.findUnique({
     where: { userId },
     select: { defaultThemeId: true, defaultQuestionType: true },
   });
 
-  const defaultTheme = userSettings?.defaultThemeId || "soft-lavender";
+  // Resolve requested themeKey safely against FORMLY_THEME_CATALOG (falls back to soft-lavender for unknown keys)
+  const resolvedTheme = input?.themeKey
+    ? findThemePreset(input.themeKey).id
+    : findThemePreset(userSettings?.defaultThemeId || "soft-lavender").id;
   const defaultQuestionType = (userSettings?.defaultQuestionType || "SHORT_TEXT") as BuilderQuestionType;
 
   const initialQuestion: BuilderQuestion = {
@@ -50,27 +81,54 @@ export async function createBlankForm(
     schemaVersion: 1,
     title: input?.title || "Untitled form",
     description: input?.description || null,
-    themeKey: defaultTheme,
+    themeKey: resolvedTheme,
     settings: formSettingsSchema.parse({}),
     questions: [initialQuestion],
   };
 
-  const form = await prisma.form.create({
-    data: {
-      ownerId: userId,
-      title: input?.title || "Untitled form",
-      description: input?.description || null,
-      status: "DRAFT",
-      themeKey: defaultTheme,
-      definition: initialDefinition as any,
-    },
-    select: {
-      id: true,
-      title: true,
-      status: true,
-      createdAt: true,
-    },
-  });
+  try {
+    const form = await prisma.form.create({
+      data: {
+        ownerId: userId,
+        title: input?.title || "Untitled form",
+        description: input?.description || null,
+        status: "DRAFT",
+        themeKey: resolvedTheme,
+        clientRequestId,
+        definition: initialDefinition as any,
+      },
+      select: {
+        id: true,
+        title: true,
+        status: true,
+        createdAt: true,
+      },
+    });
 
-  return form;
+    return { form, deduplicated: false };
+  } catch (err) {
+    // Handle concurrent duplicate request racing past the initial lookup
+    if (
+      clientRequestId &&
+      err instanceof Prisma.PrismaClientKnownRequestError &&
+      err.code === "P2002"
+    ) {
+      const existing = await prisma.form.findFirst({
+        where: {
+          ownerId: userId,
+          clientRequestId,
+        },
+        select: {
+          id: true,
+          title: true,
+          status: true,
+          createdAt: true,
+        },
+      });
+      if (existing) {
+        return { form: existing, deduplicated: true };
+      }
+    }
+    throw err;
+  }
 }

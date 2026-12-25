@@ -34,15 +34,26 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
-    const newForm = await createBlankForm(sessionData.user.id, parseResult.data);
+    const { form: newForm, deduplicated } = await createBlankForm(
+      sessionData.user.id,
+      parseResult.data
+    );
 
-    // Revalidate dashboard and my-forms so the latest forms appear immediately
-    revalidatePath("/dashboard");
-    revalidatePath("/my-forms");
+    if (!deduplicated) {
+      // Revalidate dashboard and my-forms so the latest forms appear immediately
+      revalidatePath("/dashboard");
+      revalidatePath("/my-forms");
+    }
 
     return NextResponse.json(
-      { form: newForm, message: "Draft form created successfully" },
-      { status: 201 }
+      {
+        form: newForm,
+        deduplicated,
+        message: deduplicated
+          ? "Draft form already created for this request"
+          : "Draft form created successfully",
+      },
+      { status: deduplicated ? 200 : 201 }
     );
   } catch (error) {
     console.error("Error creating draft form:", error);

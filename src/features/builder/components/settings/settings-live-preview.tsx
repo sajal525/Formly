@@ -130,21 +130,7 @@ export function SettingsLivePreview({ definition }: SettingsLivePreviewProps) {
 
       {/* Live Preview Canvas Surface */}
       <div
-        data-formly-theme={
-          resolved.isVintage
-            ? "retro-90s-vintage"
-            : resolved.isTechGreen
-            ? "tech-green-dark"
-            : resolved.isCouture
-            ? "atelier-couture-dark"
-            : resolved.isOrbital
-            ? "deep-space-orbital"
-            : resolved.isMission
-            ? "deep-space-mission"
-            : resolved.isGenZ
-            ? "genz-streetwear"
-            : undefined
-        }
+        data-formly-theme={resolved.preset.id}
         style={resolved.backgroundStyle}
         className={cn(
           "w-full flex-1 min-h-[560px] max-h-[720px] overflow-y-auto p-4 sm:p-6 transition-all duration-300 scrollbar-thin",

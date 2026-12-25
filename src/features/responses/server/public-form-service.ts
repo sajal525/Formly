@@ -9,6 +9,7 @@ import {
 } from "@/features/builder/schemas/builder-definition-schema";
 import { PublicSubmitPayload } from "../schemas/public-submission-schema";
 import { createNotification } from "@/features/notifications/server/notification-service";
+import { scoreSubmission, SubmissionScoreResult } from "@/features/builder/utils/quiz-scoring";
 
 export function createFormPasswordHash(formId: string, password: string): string {
   return crypto.createHash("sha256").update(`${formId}:${password}`).digest("hex");
@@ -324,6 +325,8 @@ export interface SubmitFormResponseResult {
   customPageDescription?: string;
   redirectUrl?: string;
   allowMultipleSubmissions?: boolean;
+  quizScore?: SubmissionScoreResult;
+  releaseGrade?: "immediate" | "manual";
 }
 
 export async function submitFormResponse(
@@ -517,5 +520,14 @@ export async function submitFormResponse(
     customPageDescription: settings?.customPageDescription,
     redirectUrl: settings?.redirectUrl,
     allowMultipleSubmissions: settings?.allowMultipleSubmissions ?? true,
+    ...(settings?.quizMode
+      ? {
+          quizScore: scoreSubmission(
+            definition.questions || [],
+            (payload.answers || {}) as Record<string, unknown>
+          ),
+          releaseGrade: settings?.releaseGrade || "immediate",
+        }
+      : {}),
   };
 }

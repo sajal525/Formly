@@ -4,8 +4,11 @@ import {
   BuilderQuestionType,
   questionOptionSchema,
   questionSettingsSchema,
+  questionAnswerKeySchema,
   BuilderQuestion,
+  formSettingsSchema,
 } from "./builder-definition-schema";
+import { themeOverridesSchema } from "@/features/forms/themes/schema";
 
 export const aiDraftOptionSchema = z.object({
   id: z.string(),
@@ -23,6 +26,7 @@ export const aiDraftQuestionSchema = z.object({
   required: z.boolean().default(false),
   options: z.array(aiDraftOptionSchema).optional(),
   settings: questionSettingsSchema.optional(),
+  answerKey: questionAnswerKeySchema.optional(),
   needsAttention: z.boolean().optional(),
   attentionReason: z.string().optional(),
 });
@@ -45,6 +49,9 @@ export const aiImportResponseSchema = z.object({
   detectedCount: z.number(),
   suggestedTitle: z.string().optional(),
   suggestedDescription: z.string().optional(),
+  themeKey: z.string().optional(),
+  themeOverrides: themeOverridesSchema.optional(),
+  settings: formSettingsSchema.optional(),
   error: z.string().optional(),
 });
 
@@ -123,5 +130,6 @@ export function normalizeDraftToBuilderQuestion(
     required: Boolean(draft.required),
     options,
     settings,
+    ...(draft.answerKey ? { answerKey: draft.answerKey } : {}),
   };
 }

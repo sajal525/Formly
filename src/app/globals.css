@@ -17,6 +17,31 @@
   --success: #138A5B;
   --error: #C83448;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Dashboard UI Polish Tokens */
+  --bg-canvas: #FAF9FC;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #EAE6F2;
+  --text-primary: #111827;
+  --text-muted: #6B7280;
+  --brand-primary: #5B3DF5;
+  --brand-primary-hover: #4B2EE0;
+
+  --kpi-forms-bg: #F5F2FF;
+  --kpi-forms-border: #E5DEFF;
+  --kpi-forms-accent: #6D28D9;
+
+  --kpi-responses-bg: #EEF5FF;
+  --kpi-responses-border: #D6E6FF;
+  --kpi-responses-accent: #2563EB;
+
+  --kpi-views-bg: #FFF1F5;
+  --kpi-views-border: #FFD6E3;
+  --kpi-views-accent: #E11D48;
+
+  --kpi-active-bg: #FFF8EB;
+  --kpi-active-border: #FDE6B8;
+  --kpi-active-accent: #D97706;
 }
 
 [data-theme="dark"],
@@ -134,7 +159,8 @@ body {
    Sharp 0px geometry, flat vintage color blocking, hard charcoal offsets.
    ========================================================================== */
 
-[data-formly-theme="retro-90s-vintage"] {
+[data-formly-theme="retro-90s-vintage"] ,
+[data-formly-theme="vintage"] {
   --formly-bg: #DFCCA8;
   --formly-surface: #FCF6F0;
   --formly-card-sand: #E1CEAA;
@@ -152,21 +178,25 @@ body {
 }
 
 [data-formly-theme="retro-90s-vintage"] .formly-shell,
-[data-formly-theme="retro-90s-vintage"] .formly-card {
+[data-formly-theme="vintage"] .formly-shell,
+[data-formly-theme="retro-90s-vintage"] .formly-card ,
+[data-formly-theme="vintage"] .formly-card {
   background: var(--formly-surface);
   border: 1px solid var(--formly-border);
   border-radius: 0;
   box-shadow: 6px 6px 0px var(--formly-shadow);
 }
 
-[data-formly-theme="retro-90s-vintage"] .formly-header-card {
+[data-formly-theme="retro-90s-vintage"] .formly-header-card ,
+[data-formly-theme="vintage"] .formly-header-card {
   position: relative;
   overflow: hidden;
   box-shadow: 8px 8px 0px var(--formly-shadow);
   border-radius: 0;
 }
 
-[data-formly-theme="retro-90s-vintage"] .formly-header-card::before {
+[data-formly-theme="retro-90s-vintage"] .formly-header-card::before ,
+[data-formly-theme="vintage"] .formly-header-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -181,13 +211,15 @@ body {
   z-index: 10;
 }
 
-[data-formly-theme="retro-90s-vintage"] .formly-title {
+[data-formly-theme="retro-90s-vintage"] .formly-title ,
+[data-formly-theme="vintage"] .formly-title {
   font-family: var(--font-montserrat), "Montserrat", "Space Grotesk", sans-serif;
   font-weight: 800;
   color: var(--formly-ink);
 }
 
-[data-formly-theme="retro-90s-vintage"] .formly-title-highlight {
+[data-formly-theme="retro-90s-vintage"] .formly-title-highlight ,
+[data-formly-theme="vintage"] .formly-title-highlight {
   display: inline-block;
   background: var(--formly-primary);
   color: #FFFFFF;
@@ -197,21 +229,26 @@ body {
   border-radius: 0;
 }
 
-[data-formly-theme="retro-90s-vintage"] .formly-description {
+[data-formly-theme="retro-90s-vintage"] .formly-description ,
+[data-formly-theme="vintage"] .formly-description {
   color: var(--formly-ink-muted);
   border-bottom: 1px solid var(--formly-border);
   padding-bottom: 12px;
   margin-bottom: 12px;
 }
 
-[data-formly-theme="retro-90s-vintage"] .formly-required {
+[data-formly-theme="retro-90s-vintage"] .formly-required ,
+[data-formly-theme="vintage"] .formly-required {
   color: var(--formly-accent);
   font-weight: 700;
 }
 
 [data-formly-theme="retro-90s-vintage"] .formly-input,
+[data-formly-theme="vintage"] .formly-input,
 [data-formly-theme="retro-90s-vintage"] .formly-textarea,
-[data-formly-theme="retro-90s-vintage"] .formly-select {
+[data-formly-theme="vintage"] .formly-textarea,
+[data-formly-theme="retro-90s-vintage"] .formly-select ,
+[data-formly-theme="vintage"] .formly-select {
   width: 100%;
   background: #FFFFFF;
   border: 1px solid var(--formly-shadow);
@@ -222,19 +259,25 @@ body {
 }
 
 [data-formly-theme="retro-90s-vintage"] .formly-input:focus,
+[data-formly-theme="vintage"] .formly-input:focus,
 [data-formly-theme="retro-90s-vintage"] .formly-textarea:focus,
-[data-formly-theme="retro-90s-vintage"] .formly-select:focus {
+[data-formly-theme="vintage"] .formly-textarea:focus,
+[data-formly-theme="retro-90s-vintage"] .formly-select:focus ,
+[data-formly-theme="vintage"] .formly-select:focus {
   border-color: var(--formly-primary);
   box-shadow: 4px 4px 0px var(--formly-primary);
 }
 
 [data-formly-theme="retro-90s-vintage"] .formly-checkbox,
-[data-formly-theme="retro-90s-vintage"] .formly-radio {
+[data-formly-theme="vintage"] .formly-checkbox,
+[data-formly-theme="retro-90s-vintage"] .formly-radio ,
+[data-formly-theme="vintage"] .formly-radio {
   accent-color: var(--formly-primary);
   border-radius: 0;
 }
 
-[data-formly-theme="retro-90s-vintage"] .formly-submit {
+[data-formly-theme="retro-90s-vintage"] .formly-submit ,
+[data-formly-theme="vintage"] .formly-submit {
   background: var(--formly-accent);
   color: #FFFFFF;
   border: 1px solid var(--formly-shadow);
@@ -248,12 +291,14 @@ body {
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-[data-formly-theme="retro-90s-vintage"] .formly-submit:active {
+[data-formly-theme="retro-90s-vintage"] .formly-submit:active ,
+[data-formly-theme="vintage"] .formly-submit:active {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0px var(--formly-shadow);
 }
 
-[data-formly-theme="retro-90s-vintage"] .formly-btn-secondary {
+[data-formly-theme="retro-90s-vintage"] .formly-btn-secondary ,
+[data-formly-theme="vintage"] .formly-btn-secondary {
   background: var(--formly-card-sand);
   color: var(--formly-ink);
   border: 1px solid var(--formly-border);
@@ -783,7 +828,8 @@ body {
    Comic ink borders (#111318), broadcast cyan/yellow/magenta accents.
    ========================================================================== */
 
-[data-formly-theme="cartoon-broadcast"] {
+[data-formly-theme="cartoon-broadcast"] ,
+[data-formly-theme="cartoon"] {
   --formly-bg: #101426;
   --formly-surface: #FFFDF7;
   --formly-tint: #FFF2B2;
@@ -802,20 +848,24 @@ body {
 }
 
 [data-formly-theme="cartoon-broadcast"] .formly-shell,
-[data-formly-theme="cartoon-broadcast"] .formly-card {
+[data-formly-theme="cartoon"] .formly-shell,
+[data-formly-theme="cartoon-broadcast"] .formly-card ,
+[data-formly-theme="cartoon"] .formly-card {
   background: var(--formly-surface);
   border: 2.5px solid var(--formly-ink);
   border-radius: var(--formly-radius);
   box-shadow: 5px 5px 0px var(--formly-ink);
 }
 
-[data-formly-theme="cartoon-broadcast"] .formly-header-card {
+[data-formly-theme="cartoon-broadcast"] .formly-header-card ,
+[data-formly-theme="cartoon"] .formly-header-card {
   position: relative;
   overflow: hidden;
   box-shadow: 7px 7px 0px var(--formly-ink);
 }
 
-[data-formly-theme="cartoon-broadcast"] .formly-header-card::before {
+[data-formly-theme="cartoon-broadcast"] .formly-header-card::before ,
+[data-formly-theme="cartoon"] .formly-header-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -830,13 +880,15 @@ body {
   border-bottom: 2px solid var(--formly-ink);
 }
 
-[data-formly-theme="cartoon-broadcast"] .formly-title {
+[data-formly-theme="cartoon-broadcast"] .formly-title ,
+[data-formly-theme="cartoon"] .formly-title {
   font-family: var(--font-fredoka), "Fredoka", "Nunito", sans-serif;
   font-weight: 700;
   color: var(--formly-ink);
 }
 
-[data-formly-theme="cartoon-broadcast"] .formly-badge {
+[data-formly-theme="cartoon-broadcast"] .formly-badge ,
+[data-formly-theme="cartoon"] .formly-badge {
   display: inline-block;
   background: var(--formly-secondary);
   color: var(--formly-ink);
@@ -849,14 +901,18 @@ body {
   box-shadow: 2px 2px 0px var(--formly-ink);
 }
 
-[data-formly-theme="cartoon-broadcast"] .formly-required {
+[data-formly-theme="cartoon-broadcast"] .formly-required ,
+[data-formly-theme="cartoon"] .formly-required {
   color: var(--formly-accent);
   font-weight: 800;
 }
 
 [data-formly-theme="cartoon-broadcast"] .formly-input,
+[data-formly-theme="cartoon"] .formly-input,
 [data-formly-theme="cartoon-broadcast"] .formly-textarea,
-[data-formly-theme="cartoon-broadcast"] .formly-select {
+[data-formly-theme="cartoon"] .formly-textarea,
+[data-formly-theme="cartoon-broadcast"] .formly-select ,
+[data-formly-theme="cartoon"] .formly-select {
   width: 100%;
   background: #FFFFFF;
   border: 2px solid var(--formly-ink);
@@ -868,13 +924,17 @@ body {
 }
 
 [data-formly-theme="cartoon-broadcast"] .formly-input:focus,
+[data-formly-theme="cartoon"] .formly-input:focus,
 [data-formly-theme="cartoon-broadcast"] .formly-textarea:focus,
-[data-formly-theme="cartoon-broadcast"] .formly-select:focus {
+[data-formly-theme="cartoon"] .formly-textarea:focus,
+[data-formly-theme="cartoon-broadcast"] .formly-select:focus ,
+[data-formly-theme="cartoon"] .formly-select:focus {
   background: var(--formly-tint);
   box-shadow: 4px 4px 0px var(--formly-primary);
 }
 
-[data-formly-theme="cartoon-broadcast"] .formly-submit {
+[data-formly-theme="cartoon-broadcast"] .formly-submit ,
+[data-formly-theme="cartoon"] .formly-submit {
   background: var(--formly-primary);
   color: #FFFFFF;
   border: 2px solid var(--formly-ink);
@@ -888,17 +948,20 @@ body {
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-[data-formly-theme="cartoon-broadcast"] .formly-submit:hover {
+[data-formly-theme="cartoon-broadcast"] .formly-submit:hover ,
+[data-formly-theme="cartoon"] .formly-submit:hover {
   transform: translate(-1px, -1px);
   box-shadow: 5px 5px 0px var(--formly-ink);
 }
 
-[data-formly-theme="cartoon-broadcast"] .formly-submit:active {
+[data-formly-theme="cartoon-broadcast"] .formly-submit:active ,
+[data-formly-theme="cartoon"] .formly-submit:active {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0px var(--formly-ink);
 }
 
-[data-formly-theme="cartoon-broadcast"] .formly-btn-secondary {
+[data-formly-theme="cartoon-broadcast"] .formly-btn-secondary ,
+[data-formly-theme="cartoon"] .formly-btn-secondary {
   background: var(--formly-tint);
   color: var(--formly-ink);
   border: 2px solid var(--formly-ink);
@@ -916,7 +979,8 @@ body {
    Acid-yellow (#F4FA00) canvas, chunky ink borders, sticker pill accents.
    ========================================================================== */
 
-[data-formly-theme="genz-streetwear"] {
+[data-formly-theme="genz-streetwear"] ,
+[data-formly-theme="gen-z"] {
   --formly-bg: #F4FA00;
   --formly-surface: #FFFFFF;
   --formly-tint: #C4C8FF;
@@ -934,27 +998,32 @@ body {
 }
 
 [data-formly-theme="genz-streetwear"] .formly-shell,
-[data-formly-theme="genz-streetwear"] .formly-card {
+[data-formly-theme="gen-z"] .formly-shell,
+[data-formly-theme="genz-streetwear"] .formly-card ,
+[data-formly-theme="gen-z"] .formly-card {
   background: var(--formly-surface);
   border: 2.5px solid var(--formly-ink);
   border-radius: var(--formly-radius);
   box-shadow: 5px 5px 0px var(--formly-ink);
 }
 
-[data-formly-theme="genz-streetwear"] .formly-header-card {
+[data-formly-theme="genz-streetwear"] .formly-header-card ,
+[data-formly-theme="gen-z"] .formly-header-card {
   position: relative;
   background: var(--formly-tint);
   box-shadow: 7px 7px 0px var(--formly-ink);
 }
 
-[data-formly-theme="genz-streetwear"] .formly-title {
+[data-formly-theme="genz-streetwear"] .formly-title ,
+[data-formly-theme="gen-z"] .formly-title {
   font-family: var(--font-space-grotesk), "Space Grotesk", "Plus Jakarta Sans", sans-serif;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--formly-ink);
 }
 
-[data-formly-theme="genz-streetwear"] .formly-badge {
+[data-formly-theme="genz-streetwear"] .formly-badge ,
+[data-formly-theme="gen-z"] .formly-badge {
   display: inline-block;
   background: var(--formly-mint);
   color: #FFFFFF;
@@ -968,14 +1037,18 @@ body {
   box-shadow: 2px 2px 0px var(--formly-ink);
 }
 
-[data-formly-theme="genz-streetwear"] .formly-required {
+[data-formly-theme="genz-streetwear"] .formly-required ,
+[data-formly-theme="gen-z"] .formly-required {
   color: var(--formly-coral);
   font-weight: 800;
 }
 
 [data-formly-theme="genz-streetwear"] .formly-input,
+[data-formly-theme="gen-z"] .formly-input,
 [data-formly-theme="genz-streetwear"] .formly-textarea,
-[data-formly-theme="genz-streetwear"] .formly-select {
+[data-formly-theme="gen-z"] .formly-textarea,
+[data-formly-theme="genz-streetwear"] .formly-select ,
+[data-formly-theme="gen-z"] .formly-select {
   width: 100%;
   background: #FFFFFF;
   border: 2px solid var(--formly-ink);
@@ -987,13 +1060,17 @@ body {
 }
 
 [data-formly-theme="genz-streetwear"] .formly-input:focus,
+[data-formly-theme="gen-z"] .formly-input:focus,
 [data-formly-theme="genz-streetwear"] .formly-textarea:focus,
-[data-formly-theme="genz-streetwear"] .formly-select:focus {
+[data-formly-theme="gen-z"] .formly-textarea:focus,
+[data-formly-theme="genz-streetwear"] .formly-select:focus ,
+[data-formly-theme="gen-z"] .formly-select:focus {
   background: #FFFDF2;
   box-shadow: 4px 4px 0px var(--formly-lavender);
 }
 
-[data-formly-theme="genz-streetwear"] .formly-submit {
+[data-formly-theme="genz-streetwear"] .formly-submit ,
+[data-formly-theme="gen-z"] .formly-submit {
   background: var(--formly-ink);
   color: #FFFFFF;
   border: 2px solid var(--formly-ink);
@@ -1007,17 +1084,20 @@ body {
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-[data-formly-theme="genz-streetwear"] .formly-submit:hover {
+[data-formly-theme="genz-streetwear"] .formly-submit:hover ,
+[data-formly-theme="gen-z"] .formly-submit:hover {
   transform: translate(-1px, -1px);
   box-shadow: 5px 5px 0px var(--formly-pink);
 }
 
-[data-formly-theme="genz-streetwear"] .formly-submit:active {
+[data-formly-theme="genz-streetwear"] .formly-submit:active ,
+[data-formly-theme="gen-z"] .formly-submit:active {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0px var(--formly-ink);
 }
 
-[data-formly-theme="genz-streetwear"] .formly-btn-secondary {
+[data-formly-theme="genz-streetwear"] .formly-btn-secondary ,
+[data-formly-theme="gen-z"] .formly-btn-secondary {
   background: #FFFFFF;
   color: var(--formly-ink);
   border: 2px solid var(--formly-ink);

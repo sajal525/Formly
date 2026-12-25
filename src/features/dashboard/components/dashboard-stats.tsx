@@ -27,31 +27,45 @@ export function DashboardStats({ stats, isLoading = false }: DashboardStatsProps
     return num.toString();
   };
 
+  const conversionRate =
+    stats.totalViews > 0
+      ? ((stats.totalResponses / stats.totalViews) * 100).toFixed(1)
+      : null;
+
+  const activeRate =
+    stats.totalForms > 0
+      ? Math.round((stats.activeForms / stats.totalForms) * 100)
+      : null;
+
   const cards = [
     {
       title: "Total Forms",
       value: stats.totalForms,
       formattedValue: formatCompactNumber(stats.totalForms),
       label: "All created forms",
+      pill: stats.draftForms > 0 ? `${stats.draftForms} draft` : null,
       icon: FileText,
       href: "/my-forms",
-      bgClass: "bg-[#F7F5FF] dark:bg-[#1A1829]",
-      borderClass: "border-[#ECE8FF] dark:border-[#2C2849] hover:border-[#DDD6FE] dark:hover:border-[#3D3766]",
+      bgClass: "bg-[var(--kpi-forms-bg,#F5F2FF)] dark:bg-[#1A1829]",
+      borderClass: "border-[var(--kpi-forms-border,#E5DEFF)] dark:border-[#2C2849] hover:border-[#C4B5FD] dark:hover:border-[#3D3766]",
       iconBg: "bg-[#EDE8FF] dark:bg-[#2C2652]",
-      iconColor: "text-[#563BFA] dark:text-[#A798FF]",
-      waveColor: "text-[#563BFA]",
+      iconColor: "text-[var(--kpi-forms-accent,#6D28D9)] dark:text-[#A798FF]",
+      pillClass: "bg-[#6D28D9]/10 text-[#6D28D9] dark:bg-[#6D28D9]/20 dark:text-[#C4B5FD]",
+      waveColor: "text-[#6D28D9]",
     },
     {
       title: "Total Responses",
       value: stats.totalResponses,
       formattedValue: formatCompactNumber(stats.totalResponses),
       label: "Across all forms",
+      pill: conversionRate ? `${conversionRate}% conv.` : null,
       icon: Users,
       href: "/responses",
-      bgClass: "bg-[#F0F7FF] dark:bg-[#122238]",
-      borderClass: "border-[#DCEBFF] dark:border-[#1E375A] hover:border-[#BFDBFE] dark:hover:border-[#2B4B77]",
+      bgClass: "bg-[var(--kpi-responses-bg,#EEF5FF)] dark:bg-[#122238]",
+      borderClass: "border-[var(--kpi-responses-border,#D6E6FF)] dark:border-[#1E375A] hover:border-[#93C5FD] dark:hover:border-[#2B4B77]",
       iconBg: "bg-[#DCEBFF] dark:bg-[#1A3860]",
-      iconColor: "text-[#2563EB] dark:text-[#60A5FA]",
+      iconColor: "text-[var(--kpi-responses-accent,#2563EB)] dark:text-[#60A5FA]",
+      pillClass: "bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/20 dark:text-[#93C5FD]",
       waveColor: "text-[#2563EB]",
     },
     {
@@ -59,12 +73,14 @@ export function DashboardStats({ stats, isLoading = false }: DashboardStatsProps
       value: stats.totalViews,
       formattedValue: formatCompactNumber(stats.totalViews),
       label: "Total sessions",
+      pill: null,
       icon: Eye,
       href: "/analytics",
-      bgClass: "bg-[#FFF0F5] dark:bg-[#2D1622]",
-      borderClass: "border-[#FFE0EB] dark:border-[#4B1E34] hover:border-[#FECDD3] dark:hover:border-[#602341]",
+      bgClass: "bg-[var(--kpi-views-bg,#FFF1F5)] dark:bg-[#2D1622]",
+      borderClass: "border-[var(--kpi-views-border,#FFD6E3)] dark:border-[#4B1E34] hover:border-[#FDA4AF] dark:hover:border-[#602341]",
       iconBg: "bg-[#FFE0EB] dark:bg-[#481E32]",
-      iconColor: "text-[#E11D48] dark:text-[#FB7185]",
+      iconColor: "text-[var(--kpi-views-accent,#E11D48)] dark:text-[#FB7185]",
+      pillClass: "bg-[#E11D48]/10 text-[#E11D48] dark:bg-[#E11D48]/20 dark:text-[#FDA4AF]",
       waveColor: "text-[#E11D48]",
     },
     {
@@ -72,12 +88,14 @@ export function DashboardStats({ stats, isLoading = false }: DashboardStatsProps
       value: stats.activeForms,
       formattedValue: formatCompactNumber(stats.activeForms),
       label: `${stats.activeForms} out of ${stats.totalForms}`,
+      pill: activeRate !== null ? `${activeRate}% live` : null,
       icon: Clock,
       href: "/my-forms?status=published",
-      bgClass: "bg-[#FFF9EE] dark:bg-[#2A2012]",
-      borderClass: "border-[#FEEEC8] dark:border-[#463318] hover:border-[#FDE68A] dark:hover:border-[#5C431F]",
+      bgClass: "bg-[var(--kpi-active-bg,#FFF8EB)] dark:bg-[#2A2012]",
+      borderClass: "border-[var(--kpi-active-border,#FDE6B8)] dark:border-[#463318] hover:border-[#FCD34D] dark:hover:border-[#5C431F]",
       iconBg: "bg-[#FEEEC8] dark:bg-[#463318]",
-      iconColor: "text-[#D97706] dark:text-[#FBBF24]",
+      iconColor: "text-[var(--kpi-active-accent,#D97706)] dark:text-[#FBBF24]",
+      pillClass: "bg-[#D97706]/10 text-[#B45309] dark:bg-[#D97706]/20 dark:text-[#FCD34D]",
       waveColor: "text-[#D97706]",
     },
   ];
@@ -88,16 +106,16 @@ export function DashboardStats({ stats, isLoading = false }: DashboardStatsProps
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 animate-pulse flex items-center justify-between"
+            className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-[var(--border-subtle)] dark:border-zinc-800 animate-pulse flex items-center justify-between"
           >
             <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800" />
+              <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800" />
               <div className="space-y-1.5">
                 <div className="w-16 h-3 rounded bg-zinc-100 dark:bg-zinc-800" />
                 <div className="w-10 h-5 rounded bg-zinc-100 dark:bg-zinc-800" />
               </div>
             </div>
-            <div className="w-7 h-7 rounded-full bg-zinc-100 dark:bg-zinc-800" />
+            <div className="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800" />
           </div>
         ))}
       </div>
@@ -113,16 +131,17 @@ export function DashboardStats({ stats, isLoading = false }: DashboardStatsProps
         const cardContent = (
           <div
             className={cn(
-              "w-full p-4 rounded-xl border transition-all flex items-center justify-between group relative overflow-hidden shadow-2xs",
+              "w-full p-4 rounded-2xl border transition-all flex items-center justify-between group relative overflow-hidden shadow-2xs",
               card.bgClass,
               card.borderClass,
               isClickable && "cursor-pointer"
             )}
           >
-            {/* Subtle aesthetic background wave */}
+            {/* Subtle bottom-anchored wave clipped cleanly inside rounded-2xl */}
             <svg
+              aria-hidden="true"
               className={cn(
-                "absolute -right-2 -bottom-2 w-32 h-16 pointer-events-none opacity-25 dark:opacity-15",
+                "absolute right-0 bottom-0 w-36 h-14 pointer-events-none opacity-20 dark:opacity-15",
                 card.waveColor
               )}
               viewBox="0 0 200 80"
@@ -130,7 +149,7 @@ export function DashboardStats({ stats, isLoading = false }: DashboardStatsProps
               fill="none"
             >
               <path
-                d="M0,50 C60,20 120,70 200,40 L200,80 L0,80 Z"
+                d="M0,56 C55,28 125,74 200,44 L200,80 L0,80 Z"
                 fill="currentColor"
               />
             </svg>
@@ -138,7 +157,7 @@ export function DashboardStats({ stats, isLoading = false }: DashboardStatsProps
             <div className="flex items-center gap-3.5 min-w-0 relative z-10">
               <div
                 className={cn(
-                  "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs",
+                  "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-2xs",
                   card.iconBg,
                   card.iconColor
                 )}
@@ -146,21 +165,33 @@ export function DashboardStats({ stats, isLoading = false }: DashboardStatsProps
                 <Icon className="w-5 h-5 stroke-[2]" />
               </div>
               <div className="min-w-0">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-medium truncate">
+                <div className="text-[11px] font-mono uppercase tracking-[0.06em] text-[var(--text-muted,#6B7280)] dark:text-zinc-400 font-semibold truncate">
                   {card.title}
                 </div>
-                <div className="text-xl sm:text-2xl font-bold font-mono text-zinc-900 dark:text-white tracking-tight leading-none mt-1">
-                  {card.formattedValue}
+                <div className="flex items-baseline gap-2 mt-1">
+                  <span className="text-xl sm:text-2xl font-bold tabular-nums font-mono text-[var(--text-primary,#111827)] dark:text-white tracking-tight leading-none">
+                    {card.formattedValue}
+                  </span>
+                  {card.pill && (
+                    <span
+                      className={cn(
+                        "inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold leading-none tabular-nums whitespace-nowrap",
+                        card.pillClass
+                      )}
+                    >
+                      {card.pill}
+                    </span>
+                  )}
                 </div>
-                <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono mt-1 truncate">
+                <div className="text-[11px] text-[var(--text-muted,#6B7280)] dark:text-zinc-400 font-mono mt-1 truncate">
                   {card.label}
                 </div>
               </div>
             </div>
 
             {isClickable && (
-              <div className="w-7 h-7 rounded-full bg-white/90 dark:bg-white/10 shadow-xs border border-black/5 dark:border-white/10 flex items-center justify-center text-zinc-400 dark:text-zinc-300 group-hover:text-zinc-900 dark:group-hover:text-white group-hover:scale-105 transition-all shrink-0 ml-2 relative z-10">
-                <ChevronRight className="w-3.5 h-3.5" />
+              <div className="h-8 w-8 rounded-full bg-white/80 group-hover:bg-white dark:bg-white/10 dark:group-hover:bg-white/20 border border-black/5 dark:border-white/10 flex items-center justify-center text-zinc-500 dark:text-zinc-300 group-hover:text-zinc-900 dark:group-hover:text-white transition-all shrink-0 ml-2 relative z-10">
+                <ChevronRight className="w-4 h-4" />
               </div>
             )}
           </div>
@@ -172,7 +203,8 @@ export function DashboardStats({ stats, isLoading = false }: DashboardStatsProps
               key={card.title}
               href={card.href}
               prefetch={true}
-              className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/70 rounded-xl"
+              aria-label={`${card.title}: ${card.formattedValue}. ${card.label}. View details.`}
+              className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]/70 rounded-2xl"
             >
               {cardContent}
             </Link>

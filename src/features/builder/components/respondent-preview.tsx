@@ -95,21 +95,7 @@ export function RespondentPreview({ definition }: RespondentPreviewProps) {
 
   return (
     <div
-      data-formly-theme={
-        resolved.isVintage
-          ? "retro-90s-vintage"
-          : resolved.isTechGreen
-            ? "tech-green-dark"
-            : resolved.isCouture
-              ? "atelier-couture-dark"
-              : resolved.isOrbital
-                ? "deep-space-orbital"
-                : resolved.isMission
-                  ? "deep-space-mission"
-                  : resolved.isGenZ
-                    ? "genz-streetwear"
-                    : undefined
-      }
+      data-formly-theme={resolved.preset.id}
       style={resolved.backgroundStyle}
       className={cn(
         "min-h-[calc(100vh-128px)] w-full py-8 px-4 sm:px-6 md:px-8 transition-colors duration-300",

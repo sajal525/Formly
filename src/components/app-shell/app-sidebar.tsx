@@ -90,7 +90,7 @@ export function AppSidebar({ className, onNavigate, variant = "minimal" }: AppSi
     return (
       <aside
         className={cn(
-          "w-16 shrink-0 h-full flex flex-col items-center bg-white dark:bg-zinc-950 border-r border-zinc-200/90 dark:border-zinc-800 select-none py-4 transition-colors z-40",
+          "w-16 shrink-0 h-full flex flex-col items-center bg-white dark:bg-zinc-950 border-r border-[var(--border-subtle)] dark:border-zinc-800 select-none pt-4 pb-16 lg:pb-4 transition-colors z-40",
           className
         )}
       >
@@ -98,15 +98,15 @@ export function AppSidebar({ className, onNavigate, variant = "minimal" }: AppSi
         <div className="h-10 flex items-center justify-center mb-5">
           <Link
             href="/dashboard"
-            className="p-1.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 transition-colors"
+            className="p-1.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9] transition-colors"
             aria-label="Formly home"
           >
             <FormlyLogo size="sm" showWordmark={false} />
           </Link>
         </div>
 
-        {/* Main Nav (Icons with Tooltips & Purple Active Connector) */}
-        <nav className="flex flex-col items-center space-y-2 w-full px-2" aria-label="Main navigation">
+        {/* Main Nav (Icons with Left Accent Bar, Pill Backing & Tooltips) */}
+        <nav className="flex flex-col items-center space-y-1.5 w-full px-2" aria-label="Main navigation">
           {mainNav.map((item) => {
             const Icon = item.icon;
 
@@ -117,36 +117,41 @@ export function AppSidebar({ className, onNavigate, variant = "minimal" }: AppSi
                 prefetch={true}
                 title={item.title}
                 aria-label={item.title}
+                aria-current={item.active ? "page" : undefined}
                 onClick={() => {
                   setOptimisticPath(item.href);
                   onNavigate?.();
                 }}
                 className={cn(
-                  "w-10 h-10 rounded-xl flex items-center justify-center transition-colors relative group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500",
+                  "w-10 h-10 rounded-xl flex items-center justify-center transition-colors relative group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]",
                   item.active
-                    ? "text-zinc-900 dark:text-white"
-                    : "text-zinc-400 hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                    ? "bg-[#6D28D9]/10 text-[#6D28D9] dark:bg-[#6D28D9]/20 dark:text-[#A78BFA]"
+                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900"
                 )}
               >
-                <Icon className="w-5 h-5 stroke-[1.75]" />
-
-                {/* Precise Purple Active Marker (Line + Dot touching right border) */}
                 {item.active && (
-                  <span className="absolute -right-2 top-1/2 -translate-y-1/2 flex items-center pointer-events-none">
-                    <span className="w-2 h-[2px] bg-purple-600 rounded-full" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-600 -ml-0.5" />
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-2 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-[#6D28D9] dark:bg-[#A78BFA]"
+                  />
                 )}
+                <Icon className="w-5 h-5 stroke-[1.75]" />
+                <span
+                  role="tooltip"
+                  className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute left-full ml-3 px-2 py-1 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[11px] font-medium whitespace-nowrap shadow-md z-50"
+                >
+                  {item.title}
+                </span>
               </Link>
             );
           })}
         </nav>
 
         {/* Subtle Divider */}
-        <div className="my-3.5 w-6 h-[1px] bg-zinc-200 dark:bg-zinc-800" />
+        <div className="my-3.5 w-6 h-px bg-[var(--border-subtle)] dark:bg-zinc-800" />
 
         {/* Secondary Nav */}
-        <nav className="flex flex-col items-center space-y-2 w-full px-2" aria-label="Secondary navigation">
+        <nav className="flex flex-col items-center space-y-1.5 w-full px-2" aria-label="Secondary navigation">
           {secondaryNav.map((item) => {
             const Icon = item.icon;
 
@@ -157,35 +162,41 @@ export function AppSidebar({ className, onNavigate, variant = "minimal" }: AppSi
                 prefetch={true}
                 title={item.title}
                 aria-label={item.title}
+                aria-current={item.active ? "page" : undefined}
                 onClick={() => {
                   setOptimisticPath(item.href);
                   onNavigate?.();
                 }}
                 className={cn(
-                  "w-10 h-10 rounded-xl flex items-center justify-center transition-colors relative group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500",
+                  "w-10 h-10 rounded-xl flex items-center justify-center transition-colors relative group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]",
                   item.active
-                    ? "text-zinc-900 dark:text-white"
-                    : "text-zinc-400 hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                    ? "bg-[#6D28D9]/10 text-[#6D28D9] dark:bg-[#6D28D9]/20 dark:text-[#A78BFA]"
+                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900"
                 )}
               >
-                <Icon className="w-5 h-5 stroke-[1.75]" />
-
                 {item.active && (
-                  <span className="absolute -right-2 top-1/2 -translate-y-1/2 flex items-center pointer-events-none">
-                    <span className="w-2 h-[2px] bg-purple-600 rounded-full" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-600 -ml-0.5" />
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-2 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-[#6D28D9] dark:bg-[#A78BFA]"
+                  />
                 )}
+                <Icon className="w-5 h-5 stroke-[1.75]" />
+                <span
+                  role="tooltip"
+                  className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute left-full ml-3 px-2 py-1 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[11px] font-medium whitespace-nowrap shadow-md z-50"
+                >
+                  {item.title}
+                </span>
               </Link>
             );
           })}
         </nav>
 
         {/* Bottom Circular Dark Action Button */}
-        <div className="mt-auto mb-1 flex items-center justify-center">
+        <div className="mt-auto pt-4 flex items-center justify-center">
           <button
             type="button"
-            className="w-7 h-7 rounded-full bg-zinc-900 hover:bg-black dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center transition-opacity shadow-2xs"
+            className="w-7 h-7 rounded-full bg-zinc-900 hover:bg-black dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center transition-opacity shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]"
             title="Formly"
             aria-label="Formly workspace"
           >

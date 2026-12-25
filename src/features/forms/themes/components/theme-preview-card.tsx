@@ -80,23 +80,7 @@ export function ThemePreviewCard({
 
       {/* Embedded Live Preview Surface */}
       <div
-        data-formly-theme={
-          resolved.isCartoon
-            ? "cartoon-broadcast"
-            : resolved.isVintage
-              ? "retro-90s-vintage"
-              : resolved.isTechGreen
-                ? "tech-green-dark"
-                : resolved.isCouture
-                  ? "atelier-couture-dark"
-                  : resolved.isOrbital
-                    ? "deep-space-orbital"
-                    : resolved.isMission
-                      ? "deep-space-mission"
-                      : resolved.isGenZ
-                        ? "genz-streetwear"
-                        : undefined
-        }
+        data-formly-theme={resolved.preset.id}
         style={resolved.backgroundStyle}
         className={cn(
           "w-full min-h-[340px] max-h-[420px] overflow-y-auto p-4 sm:p-5 transition-colors duration-200 scrollbar-thin relative",

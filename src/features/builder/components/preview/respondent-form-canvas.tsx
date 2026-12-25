@@ -76,6 +76,7 @@ interface RespondentFormCanvasProps {
   displayOptions: PreviewDisplayOptions;
   isStandalone?: boolean;
   formId?: string;
+  mode?: "edit" | "preview";
 }
 
 export function RespondentFormCanvas({
@@ -83,6 +84,7 @@ export function RespondentFormCanvas({
   displayOptions,
   isStandalone = false,
   formId,
+  mode = "preview",
 }: RespondentFormCanvasProps) {
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -214,23 +216,8 @@ export function RespondentFormCanvas({
 
   return (
     <div
-      data-formly-theme={
-        isCartoon
-          ? "cartoon-broadcast"
-          : isVintage
-            ? "retro-90s-vintage"
-            : isTechGreen
-              ? "tech-green-dark"
-              : isCouture
-                ? "atelier-couture-dark"
-                : isOrbital
-                  ? "deep-space-orbital"
-                  : isMission
-                    ? "deep-space-mission"
-                    : isGenZ
-                      ? "genz-streetwear"
-                      : undefined
-      }
+      data-formly-theme={resolved.preset.id}
+      data-canvas-mode={mode}
       style={resolved.backgroundStyle}
       className={cn(
         "w-full min-h-full py-6 px-4 sm:px-6 md:px-8 transition-colors duration-300 relative overflow-hidden",

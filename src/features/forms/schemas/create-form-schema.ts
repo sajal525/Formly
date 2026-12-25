@@ -13,6 +13,17 @@ export const createFormSchema = z.object({
     .max(500, "Description cannot exceed 500 characters")
     .optional()
     .nullable(),
+  themeKey: z
+    .string()
+    .trim()
+    .max(64, "Theme key is too long")
+    .optional(),
+  clientRequestId: z
+    .string()
+    .trim()
+    .min(8, "Invalid request id")
+    .max(128, "Request id is too long")
+    .optional(),
 });
 
 export type CreateFormInput = z.infer<typeof createFormSchema>;

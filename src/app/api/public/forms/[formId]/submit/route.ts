@@ -50,6 +50,9 @@ export async function POST(req: NextRequest, { params }: RouteParams) {
       customPageDescription: result.customPageDescription,
       redirectUrl: result.redirectUrl,
       allowMultipleSubmissions: result.allowMultipleSubmissions,
+      ...("quizScore" in result && result.quizScore
+        ? { quizScore: result.quizScore, releaseGrade: result.releaseGrade }
+        : {}),
     });
 
     if (result.allowMultipleSubmissions === false) {

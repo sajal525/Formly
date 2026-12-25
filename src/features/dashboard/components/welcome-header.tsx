@@ -37,40 +37,40 @@ export function WelcomeHeader({
 
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full pt-1 pb-1">
-      {/* Left: Minimal TUI-Inspired Welcome Banner */}
+      {/* Left: Minimal Welcome Banner */}
       <div className="space-y-1">
-        <div className="text-[10px] font-mono tracking-[0.25em] text-zinc-400 dark:text-zinc-500 uppercase font-medium">
-          W E L C O M E &nbsp; B a c k ,
+        <div className="text-[11px] font-mono tracking-[0.14em] text-[#6B7280] dark:text-zinc-400 uppercase font-semibold">
+          Welcome back,
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white font-sans">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-white font-sans">
           {effectiveName}
         </h1>
-        <div className="text-[10px] font-mono tracking-[0.22em] text-zinc-400 dark:text-zinc-500 uppercase">
-          C R E A T E &nbsp; · &nbsp; C O L L E C T &nbsp; · &nbsp; A N A L Y Z E
+        <div className="text-[11px] font-mono tracking-[0.18em] text-[#6B7280] dark:text-zinc-500 uppercase">
+          Create · Collect · Analyze
         </div>
       </div>
 
-      {/* Right: Sleek Consolidated Create Form Action */}
+      {/* Right: Cohesive Split Create Form Action */}
       <div className="relative self-start sm:self-center shrink-0" ref={dropdownRef}>
-        <div className="inline-flex items-center rounded-xl bg-[#563BFA] hover:bg-[#4830d9] text-white transition-colors shadow-2xs">
+        <div className="inline-flex items-stretch rounded-xl bg-[var(--brand-primary,#5B3DF5)] text-white shadow-xs overflow-hidden">
           <button
             type="button"
             onClick={onBlankFormDirect || onCreateClick}
-            className="flex items-center gap-2 pl-3.5 pr-2.5 py-2 text-xs font-semibold hover:opacity-95 transition-opacity cursor-pointer"
+            className="flex items-center gap-2 pl-4 pr-3 py-2 text-xs font-semibold whitespace-nowrap hover:bg-[var(--brand-primary-hover,#4B2EE0)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 transition-colors cursor-pointer"
             aria-label="Create new form"
           >
-            <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+            <Plus className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
             <span>Create Form</span>
           </button>
-          <div className="w-[1px] h-4 bg-white/25" />
+          <div className="w-px bg-white/20 shrink-0" aria-hidden="true" />
           <button
             type="button"
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="px-2 py-2 text-white/80 hover:text-white transition-colors cursor-pointer"
+            className="px-2.5 py-2 text-white/90 hover:text-white hover:bg-[var(--brand-primary-hover,#4B2EE0)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 transition-colors cursor-pointer whitespace-nowrap"
             aria-label="More creation choices"
             aria-expanded={isDropdownOpen}
           >
-            <ChevronDown className="w-3.5 h-3.5" />
+            <ChevronDown className={cn("w-3.5 h-3.5 transition-transform duration-150", isDropdownOpen && "rotate-180")} />
           </button>
         </div>
 

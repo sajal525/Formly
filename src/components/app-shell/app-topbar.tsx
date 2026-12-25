@@ -140,38 +140,54 @@ export function AppTopbar({ user, onOpenMobileMenu, variant = "minimal" }: AppTo
         </button>
 
         <div className="relative w-full max-w-sm hidden sm:block" ref={searchContainerRef}>
-          <Search
-            className={cn(
-              "w-4 h-4 absolute top-1/2 -translate-y-1/2 pointer-events-none",
-              isMinimal ? "left-3 text-zinc-400" : "left-3.5 text-slate-400"
-            )}
-          />
-          <input
-            ref={searchInputRef}
-            type="text"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setIsSearchOpen(true);
-            }}
-            onFocus={() => setIsSearchOpen(true)}
-            placeholder="Search your forms..."
-            className={cn(
-              "w-full text-xs placeholder:text-slate-400 focus:outline-none transition-all",
-              isMinimal
-                ? "h-8.5 pl-9 pr-12 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/90 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 focus:bg-white dark:focus:bg-zinc-900 focus:border-zinc-400 dark:focus:border-zinc-700"
-                : "h-10 pl-10 pr-12 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/60 dark:border-white/5 text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-[#563BFA]/40 focus:bg-white dark:focus:bg-slate-800"
-            )}
-          />
           <div
             className={cn(
-              "absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded text-[10px] font-mono shadow-2xs",
+              "flex items-center gap-2 w-full transition-all",
               isMinimal
-                ? "bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-400"
-                : "bg-white dark:bg-slate-700 border border-slate-200/80 dark:border-white/10 text-slate-400"
+                ? "h-9 pl-3 pr-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-[var(--border-subtle)] dark:border-zinc-800 focus-within:bg-white dark:focus-within:bg-zinc-900 focus-within:border-[#5B3DF5]/60 focus-within:ring-2 focus-within:ring-[#5B3DF5]/15"
+                : "h-10 pl-3.5 pr-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/60 dark:border-white/5 focus-within:ring-2 focus-within:ring-[#5B3DF5]/35 focus-within:bg-white dark:focus-within:bg-slate-800"
             )}
           >
-            ⌘K
+            <Search
+              className={cn(
+                "w-4 h-4 shrink-0 pointer-events-none",
+                isMinimal ? "text-zinc-400" : "text-slate-400"
+              )}
+              aria-hidden="true"
+            />
+            <input
+              ref={searchInputRef}
+              type="text"
+              value={searchQuery}
+              aria-label="Search your forms"
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setIsSearchOpen(true);
+              }}
+              onFocus={() => setIsSearchOpen(true)}
+              placeholder="Search your forms..."
+              className={cn(
+                "flex-1 min-w-0 bg-transparent text-xs placeholder:text-slate-400 focus:outline-none",
+                isMinimal
+                  ? "text-zinc-800 dark:text-zinc-200"
+                  : "text-slate-700 dark:text-slate-200"
+              )}
+            />
+            <kbd
+              onClick={() => {
+                searchInputRef.current?.focus();
+                setIsSearchOpen(true);
+              }}
+              className={cn(
+                "shrink-0 inline-flex items-center justify-center px-1.5 py-0.5 rounded-md text-[10px] font-mono font-medium leading-none select-none cursor-pointer",
+                isMinimal
+                  ? "bg-white dark:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400"
+                  : "bg-white dark:bg-slate-700 border border-slate-200/80 dark:border-white/10 text-slate-500 dark:text-slate-300"
+              )}
+              title="Press Cmd/Ctrl + K to search"
+            >
+              ⌘K
+            </kbd>
           </div>
 
           {/* Floating Search Popover */}

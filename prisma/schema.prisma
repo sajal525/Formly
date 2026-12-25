@@ -124,6 +124,7 @@ model Form {
   sourceTemplate          Template?        @relation("SourceTemplate", fields: [sourceTemplateId], references: [id], onDelete: SetNull)
   sourceTemplateVersionId String?
   sourceTemplateVersion   TemplateVersion? @relation("SourceTemplateVersion", fields: [sourceTemplateVersionId], references: [id], onDelete: SetNull)
+  clientRequestId         String?          @unique
   sessions                ResponseSession[]
   responses               FormResponse[]
   assets                  FormAsset[]
@@ -218,6 +219,7 @@ model FormResponse {
   form               Form             @relation(fields: [formId], references: [id], onDelete: Cascade)
   responseSessionId  String?          @unique
   responseSession    ResponseSession? @relation(fields: [responseSessionId], references: [id], onDelete: SetNull)
+  submissionId       String?          @unique
   schemaVersion      Int              @default(1)
   definitionSnapshot Json?
   answers            Json

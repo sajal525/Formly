@@ -36,9 +36,13 @@ interface QuestionListProps {
   onDeleteBlock: (blockId: string) => void;
   onReorderBlocks: (reordered: BuilderContentBlock[]) => void;
   onAddQuestion: () => void;
+  onAddQuestionAfter?: (blockId: string) => void;
   onAddImage: () => void;
   onEditImage: (block: BuilderImageBlock) => void;
   formId: string;
+  isDarkTheme?: boolean;
+  themeCardClass?: string;
+  isQuizMode?: boolean;
 }
 
 export function QuestionList({
@@ -51,9 +55,13 @@ export function QuestionList({
   onDeleteBlock,
   onReorderBlocks,
   onAddQuestion,
+  onAddQuestionAfter,
   onAddImage,
   onEditImage,
   formId,
+  isDarkTheme = false,
+  themeCardClass,
+  isQuizMode = false,
 }: QuestionListProps) {
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
 
@@ -143,19 +151,53 @@ export function QuestionList({
               // Question Block
               const questionIdx = runningQuestionIndex++;
               return (
-                <QuestionCard
-                  key={block.id}
-                  question={block.question}
-                  index={questionIdx}
-                  totalQuestions={totalQuestions}
-                  isSelected={selectedBlockId === block.id}
-                  onSelect={() => onSelectBlock(block.id)}
-                  onChange={(updates) => onUpdateQuestion(block.id, updates)}
-                  onDuplicate={() => onDuplicateBlock(block.id)}
-                  onDelete={() => onDeleteBlock(block.id)}
-                  onMoveUp={() => handleMoveUp(index)}
-                  onMoveDown={() => handleMoveDown(index)}
-                />
+                <React.Fragment key={block.id}>
+                  <QuestionCard
+                    question={block.question}
+                    index={questionIdx}
+                    totalQuestions={totalQuestions}
+                    isSelected={selectedBlockId === block.id}
+                    onSelect={() => onSelectBlock(block.id)}
+                    onChange={(updates) => onUpdateQuestion(block.id, updates)}
+                    onDuplicate={() => onDuplicateBlock(block.id)}
+                    onDelete={() => onDeleteBlock(block.id)}
+                    onMoveUp={() => handleMoveUp(index)}
+                    onMoveDown={() => handleMoveDown(index)}
+                    onAddQuestionAfter={
+                      onAddQuestionAfter ? () => onAddQuestionAfter(block.id) : undefined
+                    }
+                    isDarkTheme={isDarkTheme}
+                    themeCardClass={themeCardClass}
+                    isQuizMode={isQuizMode}
+                  />
+                  {index < blocks.length - 1 && (
+                    <div className="group/insert relative flex items-center justify-center h-3 -my-1.5 z-10">
+                      <div className="opacity-0 group-hover/insert:opacity-100 focus-within:opacity-100 transition-opacity flex items-center gap-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-full px-2 py-0.5 shadow-sm">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onAddQuestionAfter ? onAddQuestionAfter(block.id) : onAddQuestion()
+                          }
+                          className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#5B3DF5] hover:underline px-1 cursor-pointer"
+                          aria-label="Add question here"
+                        >
+                          <Plus className="w-3 h-3" aria-hidden="true" />
+                          Question
+                        </button>
+                        <span className="text-zinc-300 dark:text-zinc-700">|</span>
+                        <button
+                          type="button"
+                          onClick={onAddImage}
+                          className="inline-flex items-center gap-1 text-[10px] font-semibold text-zinc-600 dark:text-zinc-300 hover:underline px-1 cursor-pointer"
+                          aria-label="Add image here"
+                        >
+                          <ImageIcon className="w-3 h-3" aria-hidden="true" />
+                          Image
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </React.Fragment>
               );
             })}
           </div>
@@ -189,23 +231,23 @@ export function QuestionList({
           </div>
         </div>
       ) : (
-        /* Action buttons below cards */
-        <div className="flex items-center justify-center gap-3 pt-2 pb-6">
+        /* Full-width stacked action bars below cards matching reference design */
+        <div className="flex flex-col gap-2.5 pt-2 pb-6">
           <button
             type="button"
             onClick={onAddQuestion}
-            className="h-10 px-5 rounded-2xl border-2 border-dashed border-violet-300 dark:border-violet-800/60 bg-violet-50/60 dark:bg-violet-950/30 text-violet-700 dark:text-violet-300 text-xs font-bold hover:bg-violet-100 dark:hover:bg-violet-950/60 hover:border-violet-400 transition-all flex items-center gap-2 shadow-xs cursor-pointer"
+            className="w-full h-11 px-5 rounded-xl border border-[#5B3DF5]/70 bg-[#5B3DF5]/10 hover:bg-[#5B3DF5]/20 text-[#6D28D9] dark:text-[#A78BFA] text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3DF5]"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4" aria-hidden="true" />
             <span>Add question</span>
           </button>
 
           <button
             type="button"
             onClick={onAddImage}
-            className="h-10 px-5 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-slate-900/40 text-slate-700 dark:text-slate-300 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-400 transition-all flex items-center gap-2 shadow-xs cursor-pointer"
+            className="w-full h-11 px-5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white/80 dark:bg-zinc-900/70 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3DF5]"
           >
-            <ImageIcon className="w-4 h-4" />
+            <ImageIcon className="w-4 h-4" aria-hidden="true" />
             <span>Add image</span>
           </button>
         </div>

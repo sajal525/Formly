@@ -80,6 +80,7 @@ export function PublicRespondentForm({ form }: PublicRespondentFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   // Password unlock state
   const [enteredPassword, setEnteredPassword] = useState("");
@@ -394,6 +395,61 @@ export function PublicRespondentForm({ form }: PublicRespondentFormProps) {
 
   const showProgress = form.definition.settings?.showProgressIndicator !== false;
   const showNumbers = form.definition.settings?.showQuestionNumbers !== false;
+  const oneQuestionPerPage = Boolean(form.definition.settings?.oneQuestionPerPage);
+
+  const isQuestionAnswered = (qId: string): boolean => {
+    const val = answers[qId];
+    if (val === undefined || val === null) return false;
+    if (typeof val === "string") return val.trim().length > 0;
+    if (Array.isArray(val)) return val.length > 0;
+    if (typeof val === "object") return Object.keys(val).length > 0;
+    return true;
+  };
+
+  const handleSinglePageSubmit = async () => {
+    const nextErrors: Record<string, string> = {};
+    for (const q of questions) {
+      if (q.required && !isQuestionAnswered(q.id)) {
+        nextErrors[q.id] = "This question is required.";
+        continue;
+      }
+      const val = answers[q.id];
+      if (typeof val === "string" && val.trim().length > 0) {
+        if (q.settings?.minLength && val.length < q.settings.minLength) {
+          nextErrors[q.id] =
+            q.settings.customErrorMessage ||
+            `Minimum ${q.settings.minLength} characters required.`;
+        } else if (q.settings?.maxLength && val.length > q.settings.maxLength) {
+          nextErrors[q.id] =
+            q.settings.customErrorMessage ||
+            `Maximum ${q.settings.maxLength} characters allowed.`;
+        } else if (q.settings?.pattern) {
+          try {
+            if (!new RegExp(q.settings.pattern).test(val)) {
+              nextErrors[q.id] = q.settings.customErrorMessage || "Invalid format.";
+            }
+          } catch {
+            // ignore invalid regex
+          }
+        }
+      }
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      const firstId = questions.find((q) => nextErrors[q.id])?.id;
+      if (firstId) {
+        document.getElementById(`public-q-${firstId}`)?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+      return;
+    }
+
+    setFieldErrors({});
+    await handleSubmit();
+  };
 
   // 1. Password Protection View
   if (form.isPasswordProtected) {
@@ -759,7 +815,7 @@ export function PublicRespondentForm({ form }: PublicRespondentFormProps) {
   if (totalQuestions === 0) {
     return (
       <div
-        data-formly-theme={isVintage ? "retro-90s-vintage" : undefined}
+        data-formly-theme={resolved.preset.id}
         style={resolved.backgroundStyle}
         className={cn(
           "min-h-screen w-full flex flex-col items-center justify-center p-6 transition-colors duration-500",
@@ -794,26 +850,401 @@ export function PublicRespondentForm({ form }: PublicRespondentFormProps) {
     );
   }
 
-  // 6. Interactive Questions Flow
+  // 6A. Single Scrollable Page Mode (Google Forms style — default when oneQuestionPerPage is false)
+  if (!oneQuestionPerPage) {
+    const answeredCount = questions.filter((q) => isQuestionAnswered(q.id)).length;
+    const answeredPercent =
+      totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0;
+    const isQuiz = Boolean(form.definition.settings?.quizMode);
+    const showPts = form.definition.settings?.showPointValues !== false;
+    const totalPts = questions.reduce((sum, q) => sum + (q.answerKey?.points ?? 0), 0);
+    const cardSurfaceCls =
+      resolved.isNothing
+        ? "bg-white text-neutral-950 border border-neutral-900 rounded-2xl shadow-none"
+        : isCartoon || isVintage || isTechGreen || isCouture || isOrbital || isMission || isGenZ
+          ? resolved.cardClass
+          : resolved.isDark
+            ? "bg-slate-900/95 text-white border border-white/10 rounded-2xl shadow-lg"
+            : "bg-white text-slate-900 border border-slate-200/80 rounded-2xl shadow-sm";
+    const subtleTextCls =
+      resolved.isDark && !isCartoon && !isVintage && !isGenZ
+        ? "text-slate-300"
+        : "text-slate-600";
+
+    return (
+      <div
+        data-formly-theme={resolved.preset.id}
+        style={resolved.backgroundStyle}
+        className={cn(
+          "min-h-screen w-full py-8 px-4 sm:px-6 transition-colors duration-300",
+          resolved.isNothing
+            ? "bg-[#FAFAFA] [background-image:radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:18px_18px] text-neutral-950"
+            : isCartoon
+              ? cartoonPageBg
+              : isVintage
+                ? "bg-[#DFCCA8] text-[#1A1A1A]"
+                : isTechGreen
+                  ? TECH_GREEN_CANVAS_CLASS
+                  : isCouture
+                    ? COUTURE_CANVAS_CLASS
+                    : isOrbital
+                      ? ORBITAL_CANVAS_CLASS
+                      : isMission
+                        ? MISSION_CANVAS_CLASS
+                        : isGenZ
+                          ? GENZ_CANVAS_CLASS
+                          : `bg-gradient-to-br ${getThemeGradient()}`
+        )}
+      >
+        <div className="max-w-2xl mx-auto space-y-5 pb-12">
+          {/* Header pill */}
+          <div className="flex justify-center">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 text-zinc-800 border border-black/10 text-[11px] font-semibold shadow-2xs">
+              All questions on one page
+            </span>
+          </div>
+
+          {/* Form Header Card */}
+          <div className={cn("overflow-hidden relative", cardSurfaceCls)}>
+            {isCartoon && <CartoonBroadcastBar />}
+            {isVintage && <VintageSplitAccentBar />}
+            {isTechGreen && <TechGreenTopBar />}
+            {isOrbital && <OrbitalTopBar />}
+            {isMission && <MissionTopRule />}
+            {form.definition.coverImage && (
+              <FormCoverBanner
+                coverImage={form.definition.coverImage}
+                imageUrl={`/api/public/forms/${form.id}/assets/${form.definition.coverImage.assetId}`}
+                isNothingTheme={resolved.isNothing}
+                isCartoonTheme={isCartoon}
+                isVintageTheme={isVintage}
+                isTechGreenTheme={isTechGreen}
+                isCoutureTheme={isCouture}
+                isOrbitalTheme={isOrbital}
+                isMissionTheme={isMission}
+              />
+            )}
+            <div className="p-6 sm:p-7 space-y-2">
+              {isGenZ && <GenZStickerBadge label="FORMLY // DROP CLUB" />}
+              <h1 className={cn("text-2xl sm:text-3xl font-extrabold tracking-tight", resolved.headingFontClass)}>
+                {isVintage ? <VintageHighlightedTitle title={form.title} /> : form.title}
+              </h1>
+              <p className={cn("text-xs font-medium", subtleTextCls)}>
+                {totalQuestions} question{totalQuestions === 1 ? "" : "s"}
+                {isQuiz && showPts && totalPts > 0 ? ` • ${totalPts} pts` : ""}
+              </p>
+              {form.description && (
+                <p className={cn("text-sm pt-1 leading-relaxed", subtleTextCls)}>
+                  {form.description}
+                </p>
+              )}
+
+              {showProgress && (
+                <div className="pt-3 space-y-1.5">
+                  <div className={cn("flex items-center justify-between text-[11px] font-semibold", subtleTextCls)}>
+                    <span>{answeredCount} of {totalQuestions} answered</span>
+                    <span>{answeredPercent}%</span>
+                  </div>
+                  <div className="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${answeredPercent}%`,
+                        backgroundColor: accentColor,
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* All Questions Stacked Vertically */}
+          {blocks.map((block, bIdx) => {
+            if (block.kind === "image") {
+              return (
+                <div key={block.id || bIdx} className={cn("overflow-hidden p-3", cardSurfaceCls)}>
+                  <RenderedImageBlock
+                    block={block as BuilderImageBlock}
+                    imageUrl={`/api/public/forms/${form.id}/assets/${(block as BuilderImageBlock).assetId}`}
+                  />
+                </div>
+              );
+            }
+            const q = block.question;
+            const qIdx = questions.findIndex((item) => item.id === q.id);
+            const qErr = fieldErrors[q.id];
+            const val = answers[q.id];
+            const setVal = (nextVal: any) => {
+              setAnswers((prev) => ({ ...prev, [q.id]: nextVal }));
+              if (fieldErrors[q.id]) {
+                setFieldErrors((prev) => {
+                  const copy = { ...prev };
+                  delete copy[q.id];
+                  return copy;
+                });
+              }
+            };
+            const qPts = q.answerKey?.points ?? 0;
+
+            return (
+              <div
+                key={q.id}
+                id={`public-q-${q.id}`}
+                className={cn(
+                  "p-5 sm:p-6 space-y-3.5 transition-colors",
+                  cardSurfaceCls,
+                  qErr && "ring-2 ring-rose-500/70"
+                )}
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {showNumbers && (
+                      <span
+                        className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full text-white"
+                        style={{ backgroundColor: accentColor }}
+                      >
+                        {String(qIdx + 1).padStart(2, "0")}
+                      </span>
+                    )}
+                    {q.required && (
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 border border-rose-500/30">
+                        Required
+                      </span>
+                    )}
+                    {isQuiz && showPts && qPts > 0 && (
+                      <span className={cn("text-[11px] font-semibold", subtleTextCls)}>
+                        {qPts} pt{qPts === 1 ? "" : "s"}
+                      </span>
+                    )}
+                  </div>
+                  <h2 className="text-base sm:text-lg font-bold leading-snug">
+                    {q.label}
+                  </h2>
+                  {q.description && (
+                    <p className={cn("text-xs leading-relaxed", subtleTextCls)}>
+                      {q.description}
+                    </p>
+                  )}
+                </div>
+
+                {/* Question Input Controls */}
+                {(q.type === "SHORT_TEXT" || q.type === "EMAIL" || q.type === "PHONE" || q.type === "NUMBER" || q.type === "DATE") && (
+                  <Input
+                    type={
+                      q.type === "EMAIL"
+                        ? "email"
+                        : q.type === "PHONE"
+                          ? "tel"
+                          : q.type === "NUMBER"
+                            ? "number"
+                            : q.type === "DATE"
+                              ? "date"
+                              : "text"
+                    }
+                    value={typeof val === "string" || typeof val === "number" ? String(val) : ""}
+                    onChange={(e) => setVal(e.target.value)}
+                    placeholder={q.settings?.placeholder || "Your answer"}
+                    className={cn(
+                      isCartoon ? cartoonInputClass : isVintage ? vintageInputClass : isTechGreen ? TECH_GREEN_INPUT_CLASS : isCouture ? COUTURE_INPUT_CLASS : isMission ? MISSION_INPUT_CLASS : isGenZ ? GENZ_INPUT_CLASS : ""
+                    )}
+                  />
+                )}
+
+                {q.type === "LONG_TEXT" && (
+                  <Textarea
+                    rows={3}
+                    value={typeof val === "string" ? val : ""}
+                    onChange={(e) => setVal(e.target.value)}
+                    placeholder={q.settings?.placeholder || "Write your answer..."}
+                    className={cn(
+                      isCartoon ? cartoonInputClass : isVintage ? vintageInputClass : isTechGreen ? TECH_GREEN_INPUT_CLASS : isCouture ? COUTURE_INPUT_CLASS : isMission ? MISSION_INPUT_CLASS : isGenZ ? GENZ_INPUT_CLASS : ""
+                    )}
+                  />
+                )}
+
+                {q.type === "MULTIPLE_CHOICE" && (
+                  <div className="space-y-2">
+                    {(q.options || []).map((opt, optIdx) => {
+                      const selected = val === opt.id;
+                      const letter = String.fromCharCode(65 + optIdx);
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setVal(opt.id)}
+                          aria-pressed={selected}
+                          className={cn(
+                            "w-full text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium flex items-center justify-between gap-3 transition-all cursor-pointer",
+                            selected
+                              ? "border-[#5B3DF5] bg-[#5B3DF5]/15 ring-1 ring-[#5B3DF5]"
+                              : resolved.isDark && !isCartoon && !isVintage && !isGenZ
+                                ? "border-white/15 hover:bg-white/5"
+                                : "border-black/15 hover:bg-black/[0.03]"
+                          )}
+                        >
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <span className={cn("w-6 h-6 rounded-md text-[11px] font-bold flex items-center justify-center border shrink-0", selected ? "bg-[#5B3DF5] text-white border-[#5B3DF5]" : "border-current/25 opacity-75")}>
+                              {letter}
+                            </span>
+                            <span className="truncate">{opt.label}</span>
+                          </span>
+                          {selected && <Check className="w-4 h-4 text-[#5B3DF5] shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {q.type === "CHECKBOX" && (
+                  <div className="space-y-2">
+                    {(q.options || []).map((opt) => {
+                      const list: string[] = Array.isArray(val) ? val : [];
+                      const selected = list.includes(opt.id);
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() =>
+                            setVal(selected ? list.filter((id) => id !== opt.id) : [...list, opt.id])
+                          }
+                          aria-pressed={selected}
+                          className={cn(
+                            "w-full text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium flex items-center justify-between gap-3 transition-all cursor-pointer",
+                            selected
+                              ? "border-[#5B3DF5] bg-[#5B3DF5]/15 ring-1 ring-[#5B3DF5]"
+                              : resolved.isDark && !isCartoon && !isVintage && !isGenZ
+                                ? "border-white/15 hover:bg-white/5"
+                                : "border-black/15 hover:bg-black/[0.03]"
+                          )}
+                        >
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <span className={cn("w-4 h-4 rounded border flex items-center justify-center shrink-0", selected ? "bg-[#5B3DF5] border-[#5B3DF5] text-white" : "border-current/35")}>
+                              {selected && <Check className="w-3 h-3" />}
+                            </span>
+                            <span className="truncate">{opt.label}</span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {q.type === "DROPDOWN" && (
+                  <select
+                    value={typeof val === "string" ? val : ""}
+                    onChange={(e) => setVal(e.target.value)}
+                    className="w-full h-10 px-3 rounded-xl border border-current/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-[#5B3DF5]"
+                  >
+                    <option value="">{q.settings?.placeholder || "Select an option"}</option>
+                    {(q.options || []).map((opt) => (
+                      <option key={opt.id} value={opt.id} className="text-zinc-900">
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                )}
+
+                {q.type === "LINEAR_SCALE" && (() => {
+                  const sMin = q.settings?.min ?? 1;
+                  const sMax = q.settings?.max ?? 5;
+                  const nums = Array.from({ length: Math.max(2, sMax - sMin + 1) }, (_, i) => sMin + i);
+                  return (
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        {nums.map((n) => {
+                          const selected = Number(val) === n;
+                          return (
+                            <button
+                              key={n}
+                              type="button"
+                              onClick={() => setVal(n)}
+                              className={cn(
+                                "w-10 h-10 rounded-xl border text-sm font-bold transition-colors cursor-pointer",
+                                selected ? "bg-[#5B3DF5] text-white border-[#5B3DF5]" : "border-current/20 hover:bg-black/5"
+                              )}
+                            >
+                              {n}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {(q.settings?.minLabel || q.settings?.maxLabel) && (
+                        <div className={cn("flex justify-between text-xs", subtleTextCls)}>
+                          <span>{q.settings?.minLabel || ""}</span>
+                          <span>{q.settings?.maxLabel || ""}</span>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
+
+                {q.type === "RATING" && (
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {Array.from({ length: q.settings?.maxRating || 5 }, (_, i) => i + 1).map((n) => {
+                      const active = Number(val || 0) >= n;
+                      return (
+                        <button
+                          key={n}
+                          type="button"
+                          onClick={() => setVal(n)}
+                          aria-label={`Rate ${n}`}
+                          className="p-1.5 rounded-lg border border-current/15 hover:scale-105 transition-transform cursor-pointer"
+                        >
+                          <Star
+                            className={cn(
+                              "w-6 h-6",
+                              active ? "text-amber-400 fill-amber-400" : "opacity-35"
+                            )}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {qErr && (
+                  <p role="alert" className="text-xs font-semibold text-rose-500 flex items-center gap-1.5">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>{qErr}</span>
+                  </p>
+                )}
+              </div>
+            );
+          })}
+
+          {validationError && (
+            <div role="alert" className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">
+              {validationError}
+            </div>
+          )}
+
+          {/* Single Submit Button */}
+          <div className="flex justify-center pt-2">
+            <Button
+              type="button"
+              disabled={isSubmitting}
+              onClick={handleSinglePageSubmit}
+              style={{ backgroundColor: isVintage ? "#C84B50" : isTechGreen ? "#76B900" : isCouture ? "#F7F0EA" : isMission ? "#E03C31" : isGenZ ? "#111118" : accentColor }}
+              className={cn(
+                "px-8 h-11 text-xs font-extrabold uppercase tracking-wider shadow-md",
+                isTechGreen || isCouture ? "text-black" : "text-white",
+                isGenZ && "border-2 border-[#111118] rounded-xl shadow-[4px_4px_0px_#A88BFA]"
+              )}
+            >
+              <Check className="w-4 h-4 mr-1.5" />
+              <span>{isSubmitting ? "Submitting..." : "Submit"}</span>
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 6B. Interactive Step-by-Step Questions Flow (when settings.oneQuestionPerPage === true)
   return (
     <div
-      data-formly-theme={
-        isCartoon
-          ? "cartoon-broadcast"
-          : isVintage
-            ? "retro-90s-vintage"
-            : isTechGreen
-              ? "tech-green-dark"
-              : isCouture
-                ? "atelier-couture-dark"
-                : isOrbital
-                  ? "deep-space-orbital"
-                  : isMission
-                    ? "deep-space-mission"
-                    : isGenZ
-                      ? "genz-streetwear"
-                      : undefined
-      }
+      data-formly-theme={resolved.preset.id}
       style={resolved.backgroundStyle}
       className={cn(
         "min-h-screen w-full flex flex-col justify-between p-4 sm:p-8 transition-colors duration-500 select-none relative overflow-hidden",

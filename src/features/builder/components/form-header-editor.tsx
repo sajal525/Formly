@@ -19,6 +19,8 @@ interface FormHeaderEditorProps {
   onOpenCoverEditor?: () => void;
   onRemoveCoverImage?: () => void;
   formId?: string;
+  isDarkTheme?: boolean;
+  themeCardClass?: string;
 }
 
 export function FormHeaderEditor({
@@ -34,6 +36,8 @@ export function FormHeaderEditor({
   onOpenCoverEditor,
   onRemoveCoverImage,
   formId,
+  isDarkTheme = false,
+  themeCardClass,
 }: FormHeaderEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const titleInputRef = useRef<HTMLInputElement>(null);
@@ -94,10 +98,17 @@ export function FormHeaderEditor({
     <div
       onClick={onSelect}
       className={cn(
-        "w-full bg-white dark:bg-[#121417] rounded-xl border transition-all duration-150 overflow-hidden",
+        "w-full rounded-xl border transition-all duration-150 overflow-hidden",
+        themeCardClass
+          ? themeCardClass
+          : isDarkTheme
+            ? "bg-zinc-900 border-zinc-800"
+            : "bg-white border-zinc-200",
         isSelected
           ? "border-[#563BFA] ring-1 ring-[#563BFA]/30"
-          : "border-[#E5E7EB] dark:border-[#27272A] hover:border-neutral-300 dark:hover:border-neutral-700"
+          : isDarkTheme
+            ? "hover:border-white/25"
+            : "hover:border-neutral-300"
       )}
     >
       {/* Hidden file input for desktop image picking */}
@@ -120,7 +131,8 @@ export function FormHeaderEditor({
             : undefined
         }
         className={cn(
-          "w-full relative overflow-hidden flex flex-col items-center justify-center border-b border-[#E5E7EB] dark:border-[#27272A] group transition-colors",
+          "w-full relative overflow-hidden flex flex-col items-center justify-center border-b group transition-colors",
+          isDarkTheme ? "border-white/10" : "border-zinc-200",
           isDraggingOver && "ring-2 ring-inset ring-[#563BFA] bg-[#563BFA]/10",
           coverImage
             ? coverImage.transform?.aspectPreset === "16:9"
@@ -187,7 +199,10 @@ export function FormHeaderEditor({
             <div className="absolute inset-0 opacity-40 pointer-events-none bg-[radial-gradient(#8b5cf6_1px,transparent_1px)] [background-size:16px_16px]" />
 
             <div className="relative z-10 flex flex-col items-center text-center">
-              <div className="w-10 h-10 rounded-2xl bg-white/80 dark:bg-slate-800/80 shadow-xs flex items-center justify-center text-violet-600 dark:text-violet-400 mb-1.5 group-hover:scale-105 transition-transform">
+              <div className={cn(
+              "w-10 h-10 rounded-2xl shadow-xs flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform",
+              isDarkTheme ? "bg-white/10 text-violet-300" : "bg-white/80 text-violet-600"
+            )}>
                 <ImageIcon className="w-5 h-5" />
               </div>
               <button
@@ -200,7 +215,7 @@ export function FormHeaderEditor({
               >
                 Add cover image
               </button>
-              <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">
+              <span className={cn("text-[10px] mt-0.5", isDarkTheme ? "text-zinc-400" : "text-zinc-500")}>
                 Drop image here or click to browse (JPG, PNG, WebP)
               </span>
             </div>
@@ -228,7 +243,10 @@ export function FormHeaderEditor({
             }}
             placeholder="Untitled form"
             maxLength={120}
-            className="w-full text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white placeholder:text-slate-400 bg-transparent border-0 border-b-2 border-transparent focus:border-violet-500 focus:outline-none py-1 transition-colors selection:bg-[#563BFA]/20 selection:text-[#563BFA]"
+            className={cn(
+              "w-full text-2xl sm:text-3xl font-extrabold bg-transparent border-0 border-b-2 border-transparent focus:border-violet-500 focus:outline-none py-1 transition-colors selection:bg-[#563BFA]/20 selection:text-[#563BFA]",
+              isDarkTheme ? "text-zinc-50 placeholder:text-zinc-500" : "text-zinc-900 placeholder:text-zinc-400"
+            )}
             aria-label="Form title"
             {...getDefaultTextSelectProps("Untitled form", {
               onBlur: () => {
@@ -255,7 +273,12 @@ export function FormHeaderEditor({
             placeholder="Add a description (optional)"
             rows={2}
             maxLength={1000}
-            className="w-full text-xs sm:text-sm text-slate-600 dark:text-slate-300 placeholder:text-slate-400 bg-transparent border-0 border-b border-transparent focus:border-slate-300 dark:focus:border-slate-700 focus:outline-none py-1 resize-none leading-relaxed transition-colors selection:bg-[#563BFA]/20 selection:text-[#563BFA]"
+            className={cn(
+              "w-full text-xs sm:text-sm bg-transparent border-0 border-b border-transparent focus:outline-none py-1 resize-none leading-relaxed transition-colors selection:bg-[#563BFA]/20 selection:text-[#563BFA]",
+              isDarkTheme
+                ? "text-zinc-300 placeholder:text-zinc-500 focus:border-white/30"
+                : "text-zinc-600 placeholder:text-zinc-400 focus:border-zinc-300"
+            )}
             aria-label="Form description"
           />
         </div>

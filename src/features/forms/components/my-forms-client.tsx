@@ -98,29 +98,8 @@ export function MyFormsClient({
     }, 5000);
   }
 
-  async function handleCreateBlankDirect() {
-    if (isCreatingBlank) return;
-    setIsCreatingBlank(true);
-    try {
-      const res = await fetch("/api/v1/forms", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: "Untitled form",
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.form?.id) {
-        throw new Error(data.error || "Failed to create blank form");
-      }
-      router.push(`/forms/${data.form.id}/edit`);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Failed to create blank form";
-      showToast(msg, "error");
-      setIsCreateModalOpen(true);
-    } finally {
-      setIsCreatingBlank(false);
-    }
+  function handleCreateBlankDirect() {
+    router.push("/forms/new");
   }
 
   // URL State Synchronizer

@@ -7,7 +7,10 @@ export const builderQuestionTypeSchema = z.enum([
   "MULTIPLE_CHOICE",
   "CHECKBOX",
   "DROPDOWN",
+  "LINEAR_SCALE",
   "RATING",
+  "MULTIPLE_CHOICE_GRID",
+  "CHECKBOX_GRID",
   "EMAIL",
   "NUMBER",
   "PHONE",
@@ -30,11 +33,44 @@ export const questionSettingsSchema = z.object({
   maxLength: z.number().int().min(1).optional(),
   pattern: z.string().optional(),
   customErrorMessage: z.string().optional(),
+  // Choice settings
+  allowOther: z.boolean().optional(),
+  shuffleOptions: z.boolean().optional(),
+  minSelect: z.number().int().min(0).optional(),
+  maxSelect: z.number().int().min(1).optional(),
+  goToSection: z.record(z.string(), z.string()).optional(),
+  // Linear scale settings
+  min: z.number().int().min(0).max(1).optional(),
+  max: z.number().int().min(2).max(10).optional(),
+  minLabel: z.string().optional(),
+  maxLabel: z.string().optional(),
+  // Rating settings
   minRating: z.number().int().min(1).default(1).optional(),
-  maxRating: z.number().int().max(10).default(5).optional(),
+  maxRating: z.number().int().min(3).max(10).default(5).optional(),
+  icon: z.enum(["star", "heart", "thumbs_up"]).optional(),
+  // Grid settings
+  rows: z.array(questionOptionSchema).optional(),
+  columns: z.array(questionOptionSchema).optional(),
+  limitOnePerColumn: z.boolean().optional(),
+  requireResponseInEachRow: z.boolean().optional(),
 });
 
 export type QuestionSettings = z.infer<typeof questionSettingsSchema>;
+
+export const questionAnswerKeySchema = z.object({
+  mode: z.enum(["exact", "any_accepted"]).default("exact"),
+  points: z.number().int().min(0).default(1),
+  correctOptionIds: z.array(z.string()).optional(),
+  correctTextAnswers: z.array(z.string()).optional(),
+  feedback: z
+    .object({
+      correct: z.string().optional(),
+      incorrect: z.string().optional(),
+    })
+    .optional(),
+});
+
+export type QuestionAnswerKey = z.infer<typeof questionAnswerKeySchema>;
 
 export const builderQuestionSchema = z.object({
   id: z.string(),
@@ -44,6 +80,7 @@ export const builderQuestionSchema = z.object({
   required: z.boolean().default(false),
   options: z.array(questionOptionSchema).optional(),
   settings: questionSettingsSchema.optional(),
+  answerKey: questionAnswerKeySchema.optional(),
   responseListColumn: z.boolean().optional(),
 });
 
@@ -127,6 +164,12 @@ export const formSettingsSchema = z.object({
   // Advanced Settings
   allowEditAfterSubmission: z.boolean().default(false),
   saveAndContinueLater: z.boolean().default(false),
+
+  // Quiz / Scoring Settings
+  quizMode: z.boolean().default(false).optional(),
+  releaseGrade: z.enum(["immediate", "manual"]).default("immediate").optional(),
+  showCorrectAnswers: z.boolean().default(true).optional(),
+  showPointValues: z.boolean().default(true).optional(),
 });
 
 export type FormSettings = z.infer<typeof formSettingsSchema>;

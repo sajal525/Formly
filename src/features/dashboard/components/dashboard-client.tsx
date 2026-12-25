@@ -17,32 +17,9 @@ export function DashboardClient({ initialData }: DashboardClientProps) {
   const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [createdToast, setCreatedToast] = useState<string | null>(null);
-  const [isCreatingBlank, setIsCreatingBlank] = useState(false);
 
-  async function handleBlankFormDirect() {
-    if (isCreatingBlank) return;
-    setIsCreatingBlank(true);
-    try {
-      const res = await fetch("/api/v1/forms", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: "Untitled form",
-        }),
-      });
-      const data = await res.json();
-      if (res.ok && data.form?.id) {
-        router.push(`/forms/${data.form.id}/edit`);
-        return;
-      }
-      throw new Error(data.error || "Failed to create blank form");
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Failed to create blank form";
-      setCreatedToast(msg);
-      setIsModalOpen(true);
-    } finally {
-      setIsCreatingBlank(false);
-    }
+  function handleOpenCreateFlow() {
+    router.push("/forms/new");
   }
 
   function handleFormCreated(form: { id: string; title: string }) {
@@ -79,8 +56,8 @@ export function DashboardClient({ initialData }: DashboardClientProps) {
           <WelcomeHeader
             displayName={initialData.user.displayName}
             username={initialData.user.username}
-            onCreateClick={() => setIsModalOpen(true)}
-            onBlankFormDirect={handleBlankFormDirect}
+            onCreateClick={handleOpenCreateFlow}
+            onBlankFormDirect={handleOpenCreateFlow}
           />
         </div>
 
@@ -93,7 +70,7 @@ export function DashboardClient({ initialData }: DashboardClientProps) {
         <div className="flex-1 min-h-0 flex flex-col">
           <RecentFormsSection
             forms={initialData.recentForms}
-            onCreateClick={() => setIsModalOpen(true)}
+            onCreateClick={handleOpenCreateFlow}
             onRetry={() => router.refresh()}
           />
         </div>
