@@ -299,9 +299,9 @@ Distributed under the **MIT License**. See [LICENSE](LICENSE) for more informati
 
 <div align="center">
 
-**Built by [@sajal525](https://github.com/sajal525)**
+**Built by Sajal Jaiswal ([@sajal525](https://github.com/sajal525))**
 
-[GitHub](https://github.com/sajal525) · Portfolio *(placeholder)* · LinkedIn *(placeholder)*
+[GitHub](https://github.com/sajal525) · [LinkedIn](https://www.linkedin.com/in/sajal-jaiswal-9a5210333) · [sajaljaiswal525@gmail.com](mailto:sajaljaiswal525@gmail.com)
 
 <sub>If you found this project useful, consider giving it a star!</sub>
 
