@@ -10,7 +10,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-formly--dusky.vercel.app-5B3DF5?logo=vercel&logoColor=white)](https://formly-dusky.vercel.app)
 
-[Live Demo](https://formly-dusky.vercel.app) · [Features](#key-features) · [Screenshots](#screenshots) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Getting Started](#getting-started) · [Contributing](#contributing)
+[Live Demo](https://formly-dusky.vercel.app) · [Features](#key-features) · [Screenshots](#screenshots) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Getting Started](#getting-started) · [Contributing](#contributing--license)
 
 <br />
 
@@ -199,27 +199,20 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 Copy `.env.example` to `.env.local` and supply your own values. **Never commit real credentials.**
 
-| Variable | Required | Description | Example Placeholder |
-| :--- | :---: | :--- | :--- |
-| `DATABASE_URL` | **Yes** | Pooled PostgreSQL connection string for runtime | `postgresql://user:pass@host-pooler/db?sslmode=require&pgbouncer=true` |
-| `DIRECT_URL` | **Yes** | Direct PostgreSQL connection string for Prisma CLI | `postgresql://user:pass@host/db?sslmode=require` |
-| `DATABASE_URL_UNPOOLED` | Optional | Unpooled database URL alias (used by some Neon setups) | `postgresql://user:pass@host/db?sslmode=require` |
-| `BETTER_AUTH_SECRET` | **Yes** | Random secret used by Better Auth to sign sessions | `replace-with-32-byte-random-hex` |
-| `BETTER_AUTH_URL` | **Yes** | Base URL of the app for auth callbacks/cookies | `http://localhost:3000` |
-| `APP_URL` | **Yes** | Public app origin added to Better Auth `trustedOrigins` | `http://localhost:3000` |
-| `PASSWORD_PEPPER` | Optional | Additional secret pepper for password handling | `replace-with-random-hex` |
-| `IP_HASH_SALT` | Optional | Salt used for hashing respondent IPs | `replace-with-random-hex` |
-| `CRON_SECRET` | Optional | Bearer secret protecting `/api/internal/jobs/trash-cleanup` | `replace-with-random-hex` |
-| `TRUST_PROXY` | Optional | Set `true` behind reverse proxies (e.g., Vercel) | `false` |
-| `NEON_BRANCH` | Optional | Active Neon branch label | `production` |
-| `AWS_ENDPOINT_URL_S3` | Storage | S3-compatible endpoint URL (Neon Storage / R2) | `https://your-storage-endpoint` |
-| `AWS_ACCESS_KEY_ID` | Storage | S3 access key ID | `your-access-key-id` |
-| `AWS_SECRET_ACCESS_KEY` | Storage | S3 secret access key | `your-secret-access-key` |
-| `AWS_REGION` | Storage | S3 region | `eu-central-1` |
-| `S3_BUCKET_NAME` | Storage | Target bucket name for uploaded form assets | `formly-assets` |
-| `R2_BUCKET` / `R2_ENDPOINT` / `R2_REGION` / `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` | Storage | Cloudflare R2-compatible aliases for object storage | `formly-assets` |
-| `AI_GATEWAY_TOKEN` / `AI_GATEWAY_URL` / `AI_MODEL` / `NEON_AI_GATEWAY_KEY` / `OPENAI_API_KEY` / `OPENAI_BASE_URL` | Optional | Enable LLM-assisted parsing in Import with AI (falls back to native JSON & heuristic parser when unset) | `sk-placeholder` |
-| `NEXT_PUBLIC_ONE_SCREEN_BUILDER` | Optional | Feature flag for the one-screen builder (enabled by default) | `true` |
+| Variable | Required | Description |
+| :--- | :---: | :--- |
+| `DATABASE_URL` | **Yes** | Pooled PostgreSQL connection string for runtime (`?sslmode=require&pgbouncer=true`) |
+| `DIRECT_URL` | **Yes** | Direct PostgreSQL connection string for Prisma CLI (`?sslmode=require`) |
+| `BETTER_AUTH_SECRET` | **Yes** | Random secret used by Better Auth to sign sessions (`openssl rand -hex 32`) |
+| `BETTER_AUTH_URL` | **Yes** | Base URL of the app for auth callbacks/cookies (`https://formly-dusky.vercel.app` in production) |
+| `APP_URL` | **Yes** | Public app origin added to Better Auth `trustedOrigins` |
+| `CRON_SECRET` | Optional | Bearer secret protecting `/api/internal/jobs/trash-cleanup` |
+| `AWS_ENDPOINT_URL_S3` / `NEON_STORAGE_ENDPOINT` / `R2_ENDPOINT` | Storage | S3-compatible endpoint URL for Neon Storage or Cloudflare R2 |
+| `S3_BUCKET_NAME` / `R2_BUCKET` | Storage | Target bucket name for uploaded form assets |
+| `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` / `R2_REGION` / `R2_ACCOUNT_ID` | Storage | S3/R2 storage credentials and region configuration |
+| `R2_PUBLIC_URL` / `STORAGE_PUBLIC_URL` | Optional | Optional public CDN base URL for serving uploaded assets |
+| `AI_GATEWAY_TOKEN` / `AI_GATEWAY_URL` / `AI_MODEL` / `NEON_AI_GATEWAY_KEY` / `OPENAI_API_KEY` / `OPENAI_BASE_URL` | Optional | Enable LLM-assisted parsing in Import with AI (falls back to native JSON & heuristic parser when unset) |
+| `NEXT_PUBLIC_ONE_SCREEN_BUILDER` | Optional | Feature flag for the one-screen builder (enabled by default) |
 
 ---
 
@@ -272,7 +265,7 @@ pnpm build
 ### Deploying to Vercel
 1. Import the GitHub repository (`sajal525/Formly`) in Vercel.
 2. Set **Build Command** to `prisma generate && next build` and **Node.js Version** to `22.x`.
-3. Add all required environment variables from `.env.example`, setting both `BETTER_AUTH_URL` and `APP_URL` to your production domain and `TRUST_PROXY=true`.
+3. Add all required environment variables from `.env.example`, setting both `BETTER_AUTH_URL` and `APP_URL` to your production domain.
 4. Ensure `DATABASE_URL` uses your pooled Neon connection string with `sslmode=require&pgbouncer=true&connect_timeout=15`.
 5. Keep Vercel **SSO Protection** set to Preview-only so public `/f/[formId]` respondent links remain accessible without login.
 
