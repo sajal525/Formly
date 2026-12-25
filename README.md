@@ -1,8 +1,3 @@
-Analyzed README.md:L1-301
-
-Here is your complete [README.md](file:///c:/Users/sajal/Downloads/Flash/README.md) (already saved and pushed on `chore/github-polish` at commit `caadaa4`):
-
-````markdown
 <div align="center">
 
 # Formly
@@ -304,4 +299,3 @@ Distributed under the **MIT License**. See [LICENSE](LICENSE) for more informati
 <sub>If you found this project useful, consider giving it a star!</sub>
 
 </div>
-````
